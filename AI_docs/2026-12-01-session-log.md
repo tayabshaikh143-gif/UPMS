@@ -308,6 +308,24 @@ The owner asked to continue with the documents batch.
   with the missing part named, NFR privacy/performance partial, availability not
   tested, backup not implemented, payment safety simulated.
 
+## Module 7 — SRS v1.2 implementation alignment
+
+The owner asked to update the SRS so it matches the final built project.
+
+- Created `docs/UPMS_Step_2_SRS_v1.2.docx` from v1.1 (content preserved) with:
+  - cover and document-control version 1.2, date 01 December 2026;
+  - approval paragraph updated to v1.2;
+  - FR-33 to FR-37 added to the requirements table (staff accounts, notification
+    centre, audit view, incident queue, reports and CSV export);
+  - nine decision rows added to the decision log, including the deferred items
+    (vendor reporting, route suitability, TripVehicleAssignment, real gateway,
+    outbound notifications) and the accepted deviation on replacement history;
+  - a new section 14 "Implementation Alignment (v1.2)": delivered modules,
+    the added requirements, a 37-row requirement status table, deviations,
+    verification evidence and a revision history (1.0, 1.1, 1.2).
+- Verification: Word export 11 pages; cover, decision log and section 14 render
+  correctly; 1.0 and 1.1 remain in docs/ as history.
+
 ## State
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
@@ -316,12 +334,18 @@ The owner asked to continue with the documents batch.
 - Reports module: committed as `cc120db`, record `8304249`, pushed.
 - Documents batch (Step 3, 4, 6, 1, test plan): committed as `4dd4c0e` and
   pushed after owner approval (merged with the remote `Sahal/branch` PR first).
+- SRS v1.2: **not committed yet** — awaiting owner approval.
+- Pulled `origin/main` to `e53da68`: the accidental `UPMS` gitlink was removed
+  upstream and `upms-architecture.html` (archify board) was added at the repo
+  root.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
+- The diagram PNGs moved into `image/` subfolders (not by the agent) are still
+  uncommitted; the owner has not said whether to keep the move.
 
 ## Next
 
-- Commit the documents batch after approval.
-- Then SRS v1.1 gaps: trip/staff assignment UI, vendor bus maintenance, admin
+- Commit SRS v1.2 after approval.
+- Then SRS v1.2 gaps: trip/staff assignment UI, vendor bus maintenance, admin
   settlement screen, payments/refunds list, audit coverage for catalog CRUD.

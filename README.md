@@ -11,7 +11,7 @@ Initial target deployment: **University of Sindh, Jamshoro** (single-university 
 | Step | Deliverable | Status |
 |---|---|---|
 | 1 | Project proposal | done — `docs/UPMS_Step_1_Project_Proposal_v1.0.docx` |
-| 2 | Software Requirements Specification (SRS v1.1) | done — `docs/UPMS_Step_2_SRS_v1.1.docx` (v1.0 kept as history) |
+| 2 | Software Requirements Specification | done — `docs/UPMS_Step_2_SRS_v1.2.docx` (v1.0 and v1.1 kept as history) |
 | 3 | Use case diagram + use case descriptions | done — diagrams + `docs/UPMS_Step_3_Use_Case_Descriptions_v1.0.docx` |
 | 4 | ERD and relational database design | done — 8 ER diagrams + `docs/UPMS_Step_4_Relational_Schema_v1.0.docx` |
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
@@ -25,7 +25,8 @@ Initial target deployment: **University of Sindh, Jamshoro** (single-university 
 docs/                       SRS documents
   UPMS_Step_1_Project_Proposal_v1.0.docx        proposal, scope, timeline, risks
   UPMS_Step_2_SRS_v1.0.docx  original SRS draft (history)
-  UPMS_Step_2_SRS_v1.1.docx  implementation baseline + decision log
+  UPMS_Step_2_SRS_v1.1.docx  decisions baseline (history)
+  UPMS_Step_2_SRS_v1.2.docx  implementation baseline + alignment (FR-33..FR-37)
   UPMS_Step_3_Use_Case_Descriptions_v1.0.docx  18 use case descriptions + traceability
   UPMS_Step_4_Relational_Schema_v1.0.docx      16 tables, columns, keys, indexes, FKs, enums
   UPMS_Step_6_Architecture_and_Wireframes_v1.0.docx  architecture + 8 wireframes

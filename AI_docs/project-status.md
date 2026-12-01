@@ -14,7 +14,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | Step | Deliverable | Status |
 |---|---|---|
 | 1 | Project proposal | done — `docs/UPMS_Step_1_Project_Proposal_v1.0.docx` |
-| 2 | SRS v1.1 | done — `docs/UPMS_Step_2_SRS_v1.1.docx` (v1.0 retained as history) |
+| 2 | SRS v1.2 | done — `docs/UPMS_Step_2_SRS_v1.2.docx` (v1.0 and v1.1 retained as history) |
 | 3 | Use case diagram + detailed descriptions | done — diagrams + `docs/UPMS_Step_3_Use_Case_Descriptions_v1.0.docx` |
 | 4 | ERD and relational database design | done — 8 ER diagrams + `docs/UPMS_Step_4_Relational_Schema_v1.0.docx` |
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
@@ -166,7 +166,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
   10 trip rows; empty range returns zeroed cards and empty tables; reversed range
   `400`; range over 366 days `400`; passenger `403`; anonymous `401`.
 
-## Decisions fixed in SRS v1.1
+## Decisions fixed in SRS v1.2
 
 1. Online cancellation before the 20-minute cutoff: full refund, no fee; the
    demo gateway is simulated and administrator exceptions are recorded.
@@ -185,6 +185,20 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 9. Notifications are in-app only for the MVP.
 10. Separate Payment/Refund records and an audit log are implemented (phase 2);
     Booking keeps a payment snapshot for quick reads.
+11. Staff accounts are created and deactivated by an administrator (no staff
+    self-registration); deactivation locks sign-in and rejects issued tokens.
+12. A notification centre (bell + page) shows unread counts and marks one or all
+    notifications as read.
+13. Administrators can read the audit log with actor names resolved at read time.
+14. One open incident per trip; the administrator applies the delay, assigns a
+    replacement bus, cancels the trip or resolves it, and the previous and
+    replacement bus are recorded on the incident.
+15. Reports use the trip departure day, default to the current month, are capped
+    at 366 days and support CSV export.
+16. Deferred to later versions: vendor-side incident reporting, route suitability
+    for replacement buses, a dedicated TripVehicleAssignment table, a real
+    payment provider, outbound notification channels, UTC storage and automated
+    backups.
 
 ## Open decisions and risks
 
@@ -192,7 +206,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 2. Subscription collection/reporting and monthly settlement enforcement.
 3. Timezone deployment outside Asia/Karachi (UTC migration).
 4. Email/SMS/push notification delivery.
-5. Detailed operational reports and audit-log retention.
+5. Audit-log retention policy.
 
 ## Known follow-ups
 
