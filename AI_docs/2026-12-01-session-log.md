@@ -127,7 +127,8 @@ Started straight after the staff module was pushed, per the recommended order.
 ## State
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
-- Notifications + audit module: **not committed yet** — awaiting owner approval.
+- Notifications + audit module: committed as `e85d1a6` and pushed after owner
+  approval.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
