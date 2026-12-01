@@ -57,6 +57,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | `6ecb994` | feat(incidents): add delay and breakdown handling with replacement buses |
 | `cc120db` | feat(reports): add operational reports with CSV export |
 | `4dd4c0e` | docs: add project proposal, use case descriptions, schema, architecture and test plan |
+| `8852712` | docs: align SRS with the delivered build (v1.2) |
 
 ## Current implementation — Slices 1 and 2
 

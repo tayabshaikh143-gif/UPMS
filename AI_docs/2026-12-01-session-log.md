@@ -334,7 +334,7 @@ The owner asked to update the SRS so it matches the final built project.
 - Reports module: committed as `cc120db`, record `8304249`, pushed.
 - Documents batch (Step 3, 4, 6, 1, test plan): committed as `4dd4c0e` and
   pushed after owner approval (merged with the remote `Sahal/branch` PR first).
-- SRS v1.2: **not committed yet** — awaiting owner approval.
+- SRS v1.2: committed as `8852712` and pushed after owner approval.
 - Pulled `origin/main` to `e53da68`: the accidental `UPMS` gitlink was removed
   upstream and `upms-architecture.html` (archify board) was added at the repo
   root.
