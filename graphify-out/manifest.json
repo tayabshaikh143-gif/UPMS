@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "AI_docs/project-status.md": {
-    "mtime": 1796137462.4766836,
-    "seen": 1796137500.5248797,
-    "ast_hash": "18da392d120308276108d63113cbff76",
+    "mtime": 1796139202.4959028,
+    "seen": 1796139246.370586,
+    "ast_hash": "c81b79a560cef9661af710d6eb848180",
     "semantic_hash": ""
   },
   "AI_docs/skills-and-tooling.md": {
@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/App.tsx": {
-    "mtime": 1796137143.130828,
-    "seen": 1796137500.503815,
-    "ast_hash": "66f663a3951e0ae5b48a8f415321a427",
+    "mtime": 1796138574.3744054,
+    "seen": 1796139246.3374429,
+    "ast_hash": "2c9fd20d0f2f69b3f19f88143dbaea6d",
     "semantic_hash": ""
   },
   "apps/web/src/auth/AuthContext.tsx": {
@@ -4290,9 +4290,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/AppLayout.tsx": {
-    "mtime": 1796137149.5767524,
-    "seen": 1796137500.5038197,
-    "ast_hash": "4d15274a67b0c7fe0ab84b17b6dc4032",
+    "mtime": 1796138993.6923506,
+    "seen": 1796139246.337714,
+    "ast_hash": "15398b8b3ac65aae5890c6b36b08032e",
     "semantic_hash": ""
   },
   "apps/web/src/components/ui.tsx": {
@@ -4314,9 +4314,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/types.ts": {
-    "mtime": 1796137105.8193731,
-    "seen": 1796137500.5045846,
-    "ast_hash": "4609f915457d0bfc28c9f1c76543ffef",
+    "mtime": 1796138532.761789,
+    "seen": 1796139246.3390396,
+    "ast_hash": "4933491559f77bbc1791e5cfa271d1c7",
     "semantic_hash": ""
   },
   "apps/web/src/main.tsx": {
@@ -4392,15 +4392,15 @@
     "semantic_hash": ""
   },
   "apps/api/README.md": {
-    "mtime": 1796137439.4346664,
-    "seen": 1796137500.52581,
-    "ast_hash": "f6b190a62e4b1df289b1cd0ffbf1233d",
+    "mtime": 1796139171.055326,
+    "seen": 1796139246.3717842,
+    "ast_hash": "e633c9ee8381a11c884f2020a4885ae9",
     "semantic_hash": ""
   },
   "apps/web/README.md": {
-    "mtime": 1796137447.5012918,
-    "seen": 1796137500.5258148,
-    "ast_hash": "c33311908b1ad1642d20f4dcc9c6100c",
+    "mtime": 1796139185.6560864,
+    "seen": 1796139246.3717904,
+    "ast_hash": "f00620556d95d42dd0776cbad05ce2ee",
     "semantic_hash": ""
   },
   "apps/web/index.html": {
@@ -4560,9 +4560,9 @@
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Bookings/AuditController.cs": {
-    "mtime": 1794922879.4257476,
-    "seen": 1794923440.3145766,
-    "ast_hash": "c240991be4d801ea0c01220b2408cc61",
+    "mtime": 1796138503.251677,
+    "seen": 1796139246.3268645,
+    "ast_hash": "a306fda838449878310b6e34cc9f533d",
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Bookings/AuditService.cs": {
@@ -4572,9 +4572,9 @@
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Bookings/NotificationsController.cs": {
-    "mtime": 1794922879.4257476,
-    "seen": 1794923440.3166828,
-    "ast_hash": "63f5f8ad7bb8e979c18c5a4144ed13ae",
+    "mtime": 1796138496.1771762,
+    "seen": 1796139246.3284917,
+    "ast_hash": "c4d05ffb54864d026034b7447bb07d29",
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Migrations/20261117133029_AddPaymentAuditVendorPhase2.Designer.cs": {
@@ -4638,9 +4638,27 @@
     "semantic_hash": ""
   },
   "AI_docs/2026-12-01-session-log.md": {
-    "mtime": 1796137474.9814606,
-    "seen": 1796137500.5243874,
-    "ast_hash": "ec0a2760c191875a6aa07f363f9eb1dd",
+    "mtime": 1796139221.3549001,
+    "seen": 1796139246.3700063,
+    "ast_hash": "929f7f31d0603339d4675f0a92b19927",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/NotificationBell.tsx": {
+    "mtime": 1796138538.2577581,
+    "seen": 1796139246.3377192,
+    "ast_hash": "d49e54ef35ecedea69aae0160e55d2b5",
+    "semantic_hash": ""
+  },
+  "apps/web/src/pages/AuditLog.tsx": {
+    "mtime": 1796138609.1626184,
+    "seen": 1796139246.3393116,
+    "ast_hash": "82348ee2b09e17a19e6f14d23ac36dee",
+    "semantic_hash": ""
+  },
+  "apps/web/src/pages/Notifications.tsx": {
+    "mtime": 1796138554.1448605,
+    "seen": 1796139246.3412495,
+    "ast_hash": "3952d14186d19cb1f758887257edafb4",
     "semantic_hash": ""
   },
   "apps/web/package-lock.json": {

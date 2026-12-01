@@ -54,6 +54,8 @@ Demo passenger: `student@upms.local` / `Student@123`.
 | `/trips` | Trips | Admin create/edit/delete, bus assignment, seat counts, cancellation reason |
 | `/bookings` | Bookings | Admin list of all reservations |
 | `/staff-members` | Staff | Admin staff directory: create accounts, edit details, activate/deactivate |
+| `/audit` | Audit log | Admin read-only activity list with search and row count |
+| `/notifications` | Notifications | In-app trip and booking updates, mark one or all as read |
 | `/book` | Book a trip | Passenger trip cards with search, stops, online/cash booking |
 | `/my-bookings` | My bookings | Passenger ticket references, status, printable receipt and cancellation |
 | `/vendor` | Vendor portal | Vendor profile, approval status, own buses, assigned trips and settlements |
@@ -83,3 +85,8 @@ guarded in the router; the API still enforces authorization on every request.
 - Staff accounts are created by an administrator on `/staff-members`; there is
   no staff self-registration. Deactivating a staff member blocks sign-in and the
   boarding console immediately.
+- The bell in the sidebar (and the mobile header) shows the unread count and
+  links to `/notifications`; the page marks one or all notifications as read.
+  The list refetches every minute and on window focus.
+- `/audit` is read-only for administrators: newest first, search across actor,
+  action, entity and details, and a 100/200/500 row selector.

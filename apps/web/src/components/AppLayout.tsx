@@ -8,12 +8,14 @@ import {
   MapPin,
   Navigation,
   Route as RouteIcon,
+  ScrollText,
   Ticket,
   UserCog,
   Users,
 } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { NotificationBell } from './NotificationBell'
 import { Badge, cx } from './ui'
 
 const adminNav = [
@@ -25,6 +27,7 @@ const adminNav = [
   { to: '/trips', label: 'Trips', icon: Navigation },
   { to: '/bookings', label: 'Bookings', icon: Ticket },
   { to: '/staff-members', label: 'Staff', icon: UserCog },
+  { to: '/audit', label: 'Audit log', icon: ScrollText },
 ]
 
 const passengerNav = [
@@ -50,14 +53,19 @@ export function AppLayout() {
   return (
     <div className="min-h-screen bg-paper">
       <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-line bg-surface px-4 py-6 md:flex md:flex-col">
-        <div className="mb-8 flex items-center gap-3 px-2">
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white">
-            <GraduationCap className="size-6" />
+        <div className="mb-8 flex items-center justify-between gap-2 px-2">
+          <div className="flex items-center gap-2.5">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white">
+              <GraduationCap className="size-5" />
+            </div>
+            <div>
+              <div className="text-2xl font-semibold leading-none tracking-tight text-ink">UPMS</div>
+              <div className="mt-1.5 whitespace-nowrap text-[11px] font-medium text-muted">
+                University Transport
+              </div>
+            </div>
           </div>
-          <div>
-            <div className="text-2xl font-semibold leading-none tracking-tight text-ink">UPMS</div>
-            <div className="mt-1.5 text-xs font-medium text-muted">University Transport</div>
-          </div>
+          <NotificationBell />
         </div>
 
         <nav className="flex flex-1 flex-col gap-1">
@@ -97,9 +105,12 @@ export function AppLayout() {
       <div className="md:pl-64">
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-paper/90 px-5 py-3 backdrop-blur md:hidden">
           <div className="text-lg font-semibold tracking-tight text-ink">UPMS</div>
-          <button onClick={logout} className="text-xs font-medium text-muted">
-            Sign out
-          </button>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <button onClick={logout} className="text-xs font-medium text-muted">
+              Sign out
+            </button>
+          </div>
         </header>
 
         <nav className="flex gap-1 overflow-x-auto border-b border-line px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">

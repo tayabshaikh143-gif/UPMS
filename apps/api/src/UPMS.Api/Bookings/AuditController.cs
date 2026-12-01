@@ -24,17 +24,31 @@ public class AuditController : ControllerBase
         var logs = await _db.AuditLogs.AsNoTracking()
             .OrderByDescending(a => a.At)
             .Take(take)
-            .Select(a => new AuditLogDto(
-                a.Id,
-                a.ActorId,
-                a.ActorName,
-                a.Action,
-                a.Entity,
-                a.EntityId,
-                a.Details,
-                a.At))
             .ToListAsync();
-        return Ok(logs);
+
+        // Older rows only carry the actor id, so resolve names for display.
+        var actorIds = logs
+            .Where(a => a.ActorName == null && a.ActorId != null)
+            .Select(a => a.ActorId!.Value)
+            .Distinct()
+            .ToList();
+        var names = actorIds.Count == 0
+            ? new Dictionary<Guid, string>()
+            : await _db.Users.AsNoTracking()
+                .Where(u => actorIds.Contains(u.Id))
+                .ToDictionaryAsync(u => u.Id, u => u.FullName);
+
+        var result = logs.Select(a => new AuditLogDto(
+            a.Id,
+            a.ActorId,
+            a.ActorName ?? (a.ActorId is { } id && names.TryGetValue(id, out var name) ? name : null),
+            a.Action,
+            a.Entity,
+            a.EntityId,
+            a.Details,
+            a.At)).ToList();
+
+        return Ok(result);
     }
 }
 

@@ -16,6 +16,8 @@ import { BookingsPage } from './pages/Bookings'
 import { VendorPortalPage } from './pages/VendorPortal'
 import { StaffPortalPage } from './pages/StaffPortal'
 import { StaffMembersPage } from './pages/StaffMembers'
+import { NotificationsPage } from './pages/Notifications'
+import { AuditLogPage } from './pages/AuditLog'
 
 function Protected() {
   const { user, loading } = useAuth()
@@ -126,6 +128,15 @@ export function App() {
             </AdminOnly>
           }
         />
+        <Route
+          path="audit"
+          element={
+            <AdminOnly>
+              <AuditLogPage />
+            </AdminOnly>
+          }
+        />
+        <Route path="notifications" element={<NotificationsPage />} />
         <Route
           path="vendor"
           element={

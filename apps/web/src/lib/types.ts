@@ -95,6 +95,27 @@ export type VendorSettlementDto = {
   createdAt: string
 }
 
+export type NotificationDto = {
+  id: string
+  message: string
+  tripId: string | null
+  bookingId: string | null
+  channel: number
+  sentAt: string
+  readAt: string | null
+}
+
+export type AuditLogDto = {
+  id: string
+  actorId: string | null
+  actorName: string | null
+  action: string
+  entity: string
+  entityId: string | null
+  details: string | null
+  at: string
+}
+
 export type StaffMemberDto = {
   id: string
   userId: string

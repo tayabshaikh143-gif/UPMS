@@ -126,6 +126,17 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
   employee number `409`, weak password `400`, staff role on the admin list `403`,
   anonymous `401`, deactivate -> sign-in `401` and old token `403`, reactivate ->
   sign-in `200`.
+- Notifications are live: the sidebar bell shows the unread count and links to
+  `/notifications`; single and bulk mark-as-read both work. Trip cancellation
+  notifies each affected passenger (`POST /api/notifications/read-all` added).
+- Audit log UI is live at `/audit` (Admin): newest first, search across actor,
+  action, entity and details, 100/200/500 row selector. The API resolves actor
+  names when an audit row only stored the actor id.
+- Live notification/audit verification: 3 unread -> badge `3`, mark one -> `2`,
+  mark all -> no badge and the button disappears, one more trip cancellation ->
+  badge `1` -> marked read; `read-all` on a clean list returns `updated 0`;
+  unknown notification `404`; anonymous `401`; passenger on `/audit` is
+  redirected to `/book`; audit search for `Staff` returns only staff actions.
 
 ## Decisions fixed in SRS v1.1
 
@@ -163,8 +174,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 - Add the Step 1 proposal to the repo.
 - Architecture and UI/UX wireframes (Step 6).
 - Reconcile remaining code with SRS v1.1: staff/trip assignment admin UI,
-  notification UI, vendor bus maintenance and audit coverage for all admin
-  actions.
+  vendor bus maintenance and audit coverage for all admin actions.
 - Slice 3 remaining: incidents/replacement bus and operational reports; staff
   boarding and offline ticket sales are implemented.
 - Decide whether to remove demo/test rows and test bookings from the LocalDB

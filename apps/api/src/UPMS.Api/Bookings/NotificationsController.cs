@@ -59,6 +59,25 @@ public class NotificationsController : ControllerBase
         return NoContent();
     }
 
+    [HttpPost("read-all")]
+    public async Task<ActionResult> MarkAllRead()
+    {
+        var userId = CurrentUserId();
+        if (userId is null)
+            return Unauthorized();
+
+        var now = _clock.Now;
+        var unread = await _db.Notifications
+            .Where(n => n.RecipientId == userId.Value && n.ReadAt == null)
+            .ToListAsync();
+
+        foreach (var notification in unread)
+            notification.ReadAt = now;
+
+        await _db.SaveChangesAsync();
+        return Ok(new { updated = unread.Count });
+    }
+
     private Guid? CurrentUserId()
     {
         var raw = User.FindFirstValue(ClaimTypes.NameIdentifier);

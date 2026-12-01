@@ -56,6 +56,7 @@ Change the seed values in `appsettings.json` before any real deployment.
 | POST | `/api/bookings/{id}/cancel` | owner or Admin |
 | GET | `/api/notifications/my` | authenticated (own notifications) |
 | POST | `/api/notifications/{id}/read` | authenticated (own notification) |
+| POST | `/api/notifications/read-all` | authenticated (marks every unread notification read) |
 | GET | `/api/audit?take=` | Admin |
 | GET | `/api/vendors/{id}/settlements` | Admin, Staff |
 | POST | `/api/vendors/{id}/settlements` | Admin |
@@ -138,6 +139,11 @@ Booking rules in this slice:
   in again, and `ActiveStaffFilter` rejects an already-issued token on the staff
   console with `403`. Reactivating clears the lockout.
 - Every create, update, activation and deactivation writes an `AuditLog` entry.
+- `GET /api/audit` returns the newest entries first and resolves the actor name
+  from the user record when the stored row only has an actor id, so old and new
+  entries both show a readable person.
+- Notifications are in-app: a cancelled trip notifies every affected passenger.
+  `POST /api/notifications/read-all` returns `{ "updated": n }`.
 - Registration accepts an optional phone number for later offline-ticket use.
 
 ## Database
