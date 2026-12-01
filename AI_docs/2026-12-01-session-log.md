@@ -314,8 +314,8 @@ The owner asked to continue with the documents batch.
 - Notifications + audit module: committed as `e85d1a6`, record `48b50f2`, pushed.
 - Incidents module: committed as `6ecb994`, record `e8d3e68`, pushed.
 - Reports module: committed as `cc120db`, record `8304249`, pushed.
-- Documents batch (Step 3, 4, 6, 1, test plan): **not committed yet** — awaiting
-  owner approval.
+- Documents batch (Step 3, 4, 6, 1, test plan): committed as `4dd4c0e` and
+  pushed after owner approval (merged with the remote `Sahal/branch` PR first).
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
