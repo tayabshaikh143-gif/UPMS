@@ -1,6 +1,6 @@
 # Project status — UPMS
 
-Last updated: 2026-11-17
+Last updated: 2026-12-01
 
 ## What this project is
 
@@ -20,7 +20,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
 | 6 | Architecture and UI/UX wireframes | pending |
 | 7 | Technology stack confirmation | confirmed — React 19 + ASP.NET Core 8 + EF Core 8 + SQL Server LocalDB |
-| 8 | Implementation and testing | in progress - Slices 1-2 + SRS v1.1 alignment + vendor onboarding + staff boarding committed |
+| 8 | Implementation and testing | in progress - Slices 1-2 + SRS v1.1 alignment + vendor onboarding + staff boarding + staff directory committed |
 
 ## Repository
 
@@ -114,6 +114,17 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
   cancellation cancels/refunds them.
 - Demo staff login: `staff@upms.local` / `Staff@123` with a seeded
   `StaffProfile` (`EMP-001`, Boarding Staff).
+- Admin staff directory is live at `/staff-members`: create a staff login +
+  profile in one step, edit name/email/phone/employee number/position, and
+  activate or deactivate an account. Employee numbers auto-number from `EMP-002`
+  and stay unique. Deactivation blocks sign-in and rejects an already-issued
+  token on the staff console (`ActiveStaffFilter`); reactivation restores access.
+  Creates, updates and status changes write audit rows.
+- Live staff directory verification: admin list, create `Sana Memon` (`EMP-002`),
+  staff sign-in and console access, update, duplicate email `409`, duplicate
+  employee number `409`, weak password `400`, staff role on the admin list `403`,
+  anonymous `401`, deactivate -> sign-in `401` and old token `403`, reactivate ->
+  sign-in `200`.
 
 ## Decisions fixed in SRS v1.1
 
@@ -151,8 +162,8 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 - Add the Step 1 proposal to the repo.
 - Architecture and UI/UX wireframes (Step 6).
 - Reconcile remaining code with SRS v1.1: staff/trip assignment admin UI,
-  notification UI, vendor bus maintenance, admin staff management and audit
-  coverage for all admin actions.
+  notification UI, vendor bus maintenance and audit coverage for all admin
+  actions.
 - Slice 3 remaining: incidents/replacement bus and operational reports; staff
   boarding and offline ticket sales are implemented.
 - Decide whether to remove demo/test rows and test bookings from the LocalDB

@@ -9,6 +9,7 @@ import {
   Navigation,
   Route as RouteIcon,
   Ticket,
+  UserCog,
   Users,
 } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
@@ -23,6 +24,7 @@ const adminNav = [
   { to: '/vendors', label: 'Vendors', icon: Users },
   { to: '/trips', label: 'Trips', icon: Navigation },
   { to: '/bookings', label: 'Bookings', icon: Ticket },
+  { to: '/staff-members', label: 'Staff', icon: UserCog },
 ]
 
 const passengerNav = [

@@ -15,6 +15,7 @@ import { MyBookingsPage } from './pages/MyBookings'
 import { BookingsPage } from './pages/Bookings'
 import { VendorPortalPage } from './pages/VendorPortal'
 import { StaffPortalPage } from './pages/StaffPortal'
+import { StaffMembersPage } from './pages/StaffMembers'
 
 function Protected() {
   const { user, loading } = useAuth()
@@ -117,6 +118,14 @@ export function App() {
         />
         <Route path="book" element={<BookPage />} />
         <Route path="my-bookings" element={<MyBookingsPage />} />
+        <Route
+          path="staff-members"
+          element={
+            <AdminOnly>
+              <StaffMembersPage />
+            </AdminOnly>
+          }
+        />
         <Route
           path="vendor"
           element={

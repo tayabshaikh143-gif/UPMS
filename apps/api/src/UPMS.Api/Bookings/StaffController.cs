@@ -2,6 +2,7 @@ using System.Data;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using UPMS.Api.Data;
@@ -11,6 +12,7 @@ namespace UPMS.Api.Bookings;
 [ApiController]
 [Route("api/staff")]
 [Authorize(Roles = "Staff,Admin")]
+[ServiceFilter(typeof(ActiveStaffFilter))]
 public class StaffController : ControllerBase
 {
     private static readonly BookingStatus[] ActiveBookingStatuses =

@@ -110,6 +110,9 @@ public class AuthController : ControllerBase
         if (user is null || !await _users.CheckPasswordAsync(user, request.Password))
             return Unauthorized(new { message = "Invalid email or password." });
 
+        if (user.LockoutEnd is { } lockoutEnd && lockoutEnd > DateTimeOffset.UtcNow)
+            return Unauthorized(new { message = "This account is deactivated. Contact the administrator." });
+
         return await BuildResponse(user);
     }
 

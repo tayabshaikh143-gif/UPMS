@@ -95,6 +95,18 @@ export type VendorSettlementDto = {
   createdAt: string
 }
 
+export type StaffMemberDto = {
+  id: string
+  userId: string
+  fullName: string
+  email: string
+  phone: string | null
+  employeeNo: string
+  position: string
+  active: boolean
+  assignedTrips: number
+}
+
 export type StaffTripDto = {
   id: string
   routeCode: string

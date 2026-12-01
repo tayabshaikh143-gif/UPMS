@@ -49,6 +49,7 @@ builder.Services.AddSingleton<IClock, Clock>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<AuditService>();
+builder.Services.AddScoped<ActiveStaffFilter>();
 builder.Services.AddHostedService<BookingExpiryService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

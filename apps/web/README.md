@@ -53,6 +53,7 @@ Demo passenger: `student@upms.local` / `Student@123`.
 | `/buses` | Buses | Admin create/edit, active/inactive status, vendor selection |
 | `/trips` | Trips | Admin create/edit/delete, bus assignment, seat counts, cancellation reason |
 | `/bookings` | Bookings | Admin list of all reservations |
+| `/staff-members` | Staff | Admin staff directory: create accounts, edit details, activate/deactivate |
 | `/book` | Book a trip | Passenger trip cards with search, stops, online/cash booking |
 | `/my-bookings` | My bookings | Passenger ticket references, status, printable receipt and cancellation |
 | `/vendor` | Vendor portal | Vendor profile, approval status, own buses, assigned trips and settlements |
@@ -76,6 +77,9 @@ guarded in the router; the API still enforces authorization on every request.
   pre-departure cutoff expires them.
 - Boarding opens 20 minutes before departure by default; the cancellation and
   cash cutoffs are shared constants in `src/lib/bookingLabels.ts`.
-- The frontend covers Slices 1–2 plus the SRS v1.1 alignment (bus status,
-  cancellation reason, passenger stops/search). Boarding, staff offline tickets,
-  incidents and reports arrive in later slices.
+- The frontend covers Slices 1–3 (SRS v1.1 alignment, vendor onboarding, staff
+  boarding and the staff directory). Incidents and reports arrive in later
+  slices.
+- Staff accounts are created by an administrator on `/staff-members`; there is
+  no staff self-registration. Deactivating a staff member blocks sign-in and the
+  boarding console immediately.

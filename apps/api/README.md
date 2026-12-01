@@ -65,6 +65,10 @@ Change the seed values in `appsettings.json` before any real deployment.
 | POST | `/api/staff/trips/{tripId}/bookings/{bookingId}/no-show` | Staff, Admin |
 | POST | `/api/staff/trips/{tripId}/offline-tickets` | Staff, Admin |
 | POST | `/api/staff/trips/{tripId}/offline-tickets/{ticketId}/board` | Staff, Admin |
+| GET | `/api/staff-members` | Admin (staff directory) |
+| POST | `/api/staff-members` | Admin (creates the login and the staff profile) |
+| PUT | `/api/staff-members/{id}` | Admin (name, email, phone, employee no, position) |
+| POST | `/api/staff-members/{id}/status` | Admin (activate/deactivate) |
 
 Catalog writes validate references and uniqueness: duplicate route codes or bus
 registrations return `409 Conflict` with a readable `message`, missing routes or
@@ -123,8 +127,17 @@ Booking rules in this slice:
   application. Admin approval unlocks the vendor portal (`/vendor`): own buses,
   assigned trips and settlements.
 - Staff profiles and trip/staff assignments are modelled; the staff console
-  currently shows all trips. Admin staff management and assignment enforcement
-  are follow-ups.
+  currently shows all trips. Assignment enforcement is a follow-up.
+- Administrators create staff accounts from `POST /api/staff-members`: the
+  endpoint creates the Identity user, adds the `Staff` role and writes the
+  `StaffProfile` in one transaction. Employee numbers are unique and
+  auto-numbered (`EMP-002`, …) when left blank. Names, emails, phones, employee
+  numbers and positions are editable, and an account can be deactivated and
+  reactivated.
+- Deactivation sets a permanent Identity lockout, so the staff member cannot sign
+  in again, and `ActiveStaffFilter` rejects an already-issued token on the staff
+  console with `403`. Reactivating clears the lockout.
+- Every create, update, activation and deactivation writes an `AuditLog` entry.
 - Registration accepts an optional phone number for later offline-ticket use.
 
 ## Database
