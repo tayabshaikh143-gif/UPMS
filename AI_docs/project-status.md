@@ -52,6 +52,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | `13a3dc1` | feat: align UPMS with SRS v1.1 (payments, audit, vendor settlement) |
 | `ae869f8` | feat(vendors): add self-registration, approval and vendor portal |
 | `c3366a4` | feat(boarding): add staff console for check-in and offline tickets |
+| `ff90a55` | feat(staff): add admin staff management |
 
 ## Current implementation — Slices 1 and 2
 

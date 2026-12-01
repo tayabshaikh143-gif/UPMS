@@ -77,8 +77,11 @@ management**.
 
 ## State
 
-- Nothing committed or pushed. Awaiting owner approval.
-- Graphify refresh not run yet for this module.
+- Committed as `ff90a55` and pushed to `main` after owner approval.
+- Graphify refreshed for this module: 3031 nodes / 7627 edges / 119 communities.
+- Screenshots stay local (gitignored) as usual.
+- The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
+  still waiting for an owner decision.
 
 ## Next
 
