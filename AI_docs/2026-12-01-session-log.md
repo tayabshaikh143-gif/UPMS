@@ -196,7 +196,7 @@ module was pushed.
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
 - Notifications + audit module: committed as `e85d1a6`, record `48b50f2`, pushed.
-- Incidents module: **not committed yet** — awaiting owner approval.
+- Incidents module: committed as `6ecb994` and pushed after owner approval.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.

@@ -54,6 +54,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | `c3366a4` | feat(boarding): add staff console for check-in and offline tickets |
 | `ff90a55` | feat(staff): add admin staff management |
 | `e85d1a6` | feat(notifications): add notification centre and admin audit log |
+| `6ecb994` | feat(incidents): add delay and breakdown handling with replacement buses |
 
 ## Current implementation — Slices 1 and 2
 
