@@ -352,6 +352,61 @@ namespace UPMS.Api.Migrations
                     b.ToTable("Buses");
                 });
 
+            modelBuilder.Entity("UPMS.Api.Data.Incident", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("PreviousBusId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ProposedDelayMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("ReplacementBusId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ReportedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ReportedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ResolutionNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TripId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReplacementBusId");
+
+                    b.HasIndex("ReportedAt");
+
+                    b.HasIndex("ReportedByUserId");
+
+                    b.HasIndex("TripId", "Status");
+
+                    b.ToTable("Incidents");
+                });
+
             modelBuilder.Entity("UPMS.Api.Data.Notification", b =>
                 {
                     b.Property<Guid>("Id")
@@ -864,6 +919,32 @@ namespace UPMS.Api.Migrations
                     b.Navigation("Vendor");
                 });
 
+            modelBuilder.Entity("UPMS.Api.Data.Incident", b =>
+                {
+                    b.HasOne("UPMS.Api.Data.Bus", "ReplacementBus")
+                        .WithMany()
+                        .HasForeignKey("ReplacementBusId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("UPMS.Api.Data.AppUser", "ReportedBy")
+                        .WithMany()
+                        .HasForeignKey("ReportedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("UPMS.Api.Data.Trip", "Trip")
+                        .WithMany("Incidents")
+                        .HasForeignKey("TripId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ReplacementBus");
+
+                    b.Navigation("ReportedBy");
+
+                    b.Navigation("Trip");
+                });
+
             modelBuilder.Entity("UPMS.Api.Data.Notification", b =>
                 {
                     b.HasOne("UPMS.Api.Data.Booking", "Booking")
@@ -1044,6 +1125,8 @@ namespace UPMS.Api.Migrations
             modelBuilder.Entity("UPMS.Api.Data.Trip", b =>
                 {
                     b.Navigation("Bookings");
+
+                    b.Navigation("Incidents");
 
                     b.Navigation("OfflineTickets");
 

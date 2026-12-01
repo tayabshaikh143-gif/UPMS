@@ -124,16 +124,85 @@ Started straight after the staff module was pushed, per the recommended order.
   `QA notification UI`. They remain as cancelled rows, the same policy as other
   QA data.
 
+## Module 3 — Incidents + replacement bus
+
+The owner asked to continue with the recommended next step after the notification
+module was pushed.
+
+### Data model
+
+- New `Incident` entity (migration `AddIncidents`): trip, type (`Delay`,
+  `Breakdown`), description, proposed delay minutes, status (`Open`, `Resolved`,
+  `Cancelled`), reporter, reported time, previous bus, replacement bus, resolved
+  time and notes. Trip gained an `Incidents` collection.
+- Previous bus is stored on the incident instead of a separate
+  `TripVehicleAssignment` table; the SRS names that entity but the code has no
+  such table yet. Noted as a follow-up.
+
+### API (`/api/incidents`)
+
+- `POST /api/incidents` (Staff, Admin) — report a delay (1–600 proposed minutes)
+  or a breakdown. One open incident per trip; the report notifies every admin.
+- `GET /api/incidents?includeResolved=` — open queue by default.
+- `POST /{id}/delay` (Admin) — moves `Trip.DepartureAt` by the given minutes,
+  resolves the incident, notifies passengers, audits `TripDelayed`.
+- `POST /{id}/replacement` (Admin) — active bus, capacity must cover active
+  bookings plus offline tickets, bookings stay on the trip, notifies passengers,
+  audits `ReplacementBusAssigned`.
+- `POST /{id}/cancel-trip` (Admin) — cancels the trip, reuses
+  `CancelTripBookingsAsync` (refunds + notifications), audits.
+- `POST /{id}/resolve` (Admin) — close with a note.
+
+### Web
+
+- `/incidents` (Admin): cards with type/status badges, trip details, active
+  passenger count, and actions — delay minutes + Apply delay, replacement bus
+  select + Assign bus, Resolve (prompt), Cancel trip (prompt). "Show resolved
+  too" includes history with the previous → replacement bus.
+- Boarding console: "Report an incident" form for the selected trip (type,
+  description, minutes when delay).
+- Admin sidebar: **Incidents** item.
+
+### Verification (live)
+
+- Staff report delay `201`; admin bell notification "Delay reported on JS-01…".
+- Duplicate open incident `409`.
+- Apply 45-minute delay: departure 09:00 → 09:45, scheduled trip becomes
+  `Delayed`, passenger notification, audit.
+- Breakdown on a trip with 2 seats booked: 1-seat bus rejected `409` with a
+  readable message; 32-seat bus assigned, trip bus changed, both bookings intact,
+  passenger notified.
+- Cancel from incident: both bookings `Cancelled`/`Refunded`, trip `Cancelled`,
+  passengers notified.
+- Resolve with a note; passenger report `403`; `dotnet build` and
+  `npm run build` pass.
+- UI: both admin actions verified in the browser, staff report form verified,
+  resolve prompt verified.
+
+### Screenshots
+
+- `docs/screenshots/35-incidents.png` — open incident queue.
+- `docs/screenshots/36-incidents-resolved.png` — history with resolution notes.
+- `docs/screenshots/37-staff-incident-form.png` — staff report form.
+
+### Test data
+
+- Trips C and D on JS-01 (Dec 7–8) were created and booked; C got a delay
+  incident, D a breakdown. Earlier test trips `TRIP_A` / `TRIP_B` (Dec 7) were
+  used for the delay and replacement tests, and `TRIP_B` was cancelled during the
+  incident-cancel test. All remain as demo/QA rows.
+
 ## State
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
-- Notifications + audit module: committed as `e85d1a6` and pushed after owner
-  approval.
+- Notifications + audit module: committed as `e85d1a6`, record `48b50f2`, pushed.
+- Incidents module: **not committed yet** — awaiting owner approval.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
 
 ## Next
 
-- Incidents + replacement bus (the main Slice 3 feature still missing).
-- Then operational reports.
+- Operational reports (the last Slice 3 feature).
+- Then the documents batch (Step 3 `.docx`, Step 4 schema, Step 6 wireframes,
+  Step 1 proposal, test plan).

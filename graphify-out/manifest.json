@@ -132,15 +132,15 @@
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Data/AppDbContext.cs": {
-    "mtime": 1794921668.2656944,
-    "seen": 1794923440.3185194,
-    "ast_hash": "e820f1d7e83b34f29db23de887c4a9a4",
+    "mtime": 1796140842.3821683,
+    "seen": 1796141715.1908655,
+    "ast_hash": "f458afd4d4234e6f0a578fb58422565a",
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Data/Entities.cs": {
-    "mtime": 1794921590.2885997,
-    "seen": 1794923440.318524,
-    "ast_hash": "d5501a625a2bf0c40ba42e5435f76c79",
+    "mtime": 1796140815.7271588,
+    "seen": 1796141715.1908705,
+    "ast_hash": "4e3708873ff804a5404615ad4037fa8a",
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Data/Seed.cs": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Migrations/AppDbContextModelSnapshot.cs": {
-    "mtime": 1794922229.9817579,
-    "seen": 1794923440.3219583,
-    "ast_hash": "f2fea8d781f46824d47fae59da745e0f",
+    "mtime": 1796140879.5002732,
+    "seen": 1796141715.1949031,
+    "ast_hash": "1bd344aa8c660dbf998a1b6fe946af13",
     "semantic_hash": ""
   },
   "apps/api/src/UPMS.Api/Program.cs": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "AI_docs/project-status.md": {
-    "mtime": 1796139202.4959028,
-    "seen": 1796139246.370586,
-    "ast_hash": "c81b79a560cef9661af710d6eb848180",
+    "mtime": 1796141819.3240685,
+    "seen": 1796141866.2138693,
+    "ast_hash": "b53c741add1f4fef0aad62abc1ea2af0",
     "semantic_hash": ""
   },
   "AI_docs/skills-and-tooling.md": {
@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/App.tsx": {
-    "mtime": 1796138574.3744054,
-    "seen": 1796139246.3374429,
-    "ast_hash": "2c9fd20d0f2f69b3f19f88143dbaea6d",
+    "mtime": 1796141076.55074,
+    "seen": 1796141715.1973777,
+    "ast_hash": "809dd13a41234ee0ad16ed5d53a96ef0",
     "semantic_hash": ""
   },
   "apps/web/src/auth/AuthContext.tsx": {
@@ -4290,9 +4290,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/AppLayout.tsx": {
-    "mtime": 1796138993.6923506,
-    "seen": 1796139246.337714,
-    "ast_hash": "15398b8b3ac65aae5890c6b36b08032e",
+    "mtime": 1796141089.0527923,
+    "seen": 1796141715.1977513,
+    "ast_hash": "50eadc7a2a0a2b58b479df96efec8cd5",
     "semantic_hash": ""
   },
   "apps/web/src/components/ui.tsx": {
@@ -4314,9 +4314,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/types.ts": {
-    "mtime": 1796138532.761789,
-    "seen": 1796139246.3390396,
-    "ast_hash": "4933491559f77bbc1791e5cfa271d1c7",
+    "mtime": 1796141007.1631136,
+    "seen": 1796141715.2000353,
+    "ast_hash": "48d33ac01821c4078a12c11022938c2d",
     "semantic_hash": ""
   },
   "apps/web/src/main.tsx": {
@@ -4392,15 +4392,15 @@
     "semantic_hash": ""
   },
   "apps/api/README.md": {
-    "mtime": 1796139171.055326,
-    "seen": 1796139246.3717842,
-    "ast_hash": "e633c9ee8381a11c884f2020a4885ae9",
+    "mtime": 1796141811.5368226,
+    "seen": 1796141866.215681,
+    "ast_hash": "4cc5a04c69042cbfcc06cac97a3f0f23",
     "semantic_hash": ""
   },
   "apps/web/README.md": {
-    "mtime": 1796139185.6560864,
-    "seen": 1796139246.3717904,
-    "ast_hash": "f00620556d95d42dd0776cbad05ce2ee",
+    "mtime": 1796141633.126825,
+    "seen": 1796141715.2370253,
+    "ast_hash": "85b3d41c775152ce7c7a4b7cf045b132",
     "semantic_hash": ""
   },
   "apps/web/index.html": {
@@ -4626,9 +4626,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pages/StaffPortal.tsx": {
-    "mtime": 1794930010.272911,
-    "seen": 1796137500.505568,
-    "ast_hash": "34215dd0a5646db4597940feae52eb8f",
+    "mtime": 1796141061.6640496,
+    "seen": 1796141715.2039788,
+    "ast_hash": "8368bd325db5d26d8f7a3bf15fd00b75",
     "semantic_hash": ""
   },
   "apps/web/src/pages/VendorPortal.tsx": {
@@ -4638,9 +4638,9 @@
     "semantic_hash": ""
   },
   "AI_docs/2026-12-01-session-log.md": {
-    "mtime": 1796139221.3549001,
-    "seen": 1796139246.3700063,
-    "ast_hash": "929f7f31d0603339d4675f0a92b19927",
+    "mtime": 1796141828.0540886,
+    "seen": 1796141866.2128272,
+    "ast_hash": "befbeabafad9177a78a43c0eb10f0035",
     "semantic_hash": ""
   },
   "apps/web/src/components/NotificationBell.tsx": {
@@ -4659,6 +4659,36 @@
     "mtime": 1796138554.1448605,
     "seen": 1796139246.3412495,
     "ast_hash": "3952d14186d19cb1f758887257edafb4",
+    "semantic_hash": ""
+  },
+  "apps/api/src/UPMS.Api/Bookings/IncidentDtos.cs": {
+    "mtime": 1796140927.5499592,
+    "seen": 1796141715.187608,
+    "ast_hash": "610708ce777c69c907f1d9cfb5e6fe60",
+    "semantic_hash": ""
+  },
+  "apps/api/src/UPMS.Api/Bookings/IncidentsController.cs": {
+    "mtime": 1796141743.6978395,
+    "seen": 1796141866.1642423,
+    "ast_hash": "d6b3ce2cbb1ca23ea2c3cb96513f38a9",
+    "semantic_hash": ""
+  },
+  "apps/api/src/UPMS.Api/Migrations/20261201160119_AddIncidents.Designer.cs": {
+    "mtime": 1796140879.4992695,
+    "seen": 1796141715.1948903,
+    "ast_hash": "d7e0c51e4ff04f70119c40649a2e0a75",
+    "semantic_hash": ""
+  },
+  "apps/api/src/UPMS.Api/Migrations/20261201160119_AddIncidents.cs": {
+    "mtime": 1796140879.4972682,
+    "seen": 1796141715.194897,
+    "ast_hash": "a3b45fdbe0604e153ced40e22e821503",
+    "semantic_hash": ""
+  },
+  "apps/web/src/pages/Incidents.tsx": {
+    "mtime": 1796141562.448181,
+    "seen": 1796141715.2019997,
+    "ast_hash": "7e4e6139ec8914e2cd204b26f5d9b758",
     "semantic_hash": ""
   },
   "apps/web/package-lock.json": {

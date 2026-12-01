@@ -86,6 +86,19 @@ public enum OfflineTicketStatus
     Cancelled
 }
 
+public enum IncidentType
+{
+    Delay,
+    Breakdown
+}
+
+public enum IncidentStatus
+{
+    Open,
+    Resolved,
+    Cancelled
+}
+
 public class Route
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -154,6 +167,7 @@ public class Trip
     public List<Booking> Bookings { get; set; } = new();
     public List<TripStaffAssignment> StaffAssignments { get; set; } = new();
     public List<OfflineTicket> OfflineTickets { get; set; } = new();
+    public List<Incident> Incidents { get; set; } = new();
 }
 
 public class Booking
@@ -283,4 +297,23 @@ public class OfflineTicket
     public AppUser? IssuedByUser { get; set; }
     public DateTime IssuedAt { get; set; } = DateTime.Now;
     public OfflineTicketStatus Status { get; set; } = OfflineTicketStatus.Issued;
+}
+
+public class Incident
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid TripId { get; set; }
+    public Trip? Trip { get; set; }
+    public IncidentType Type { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public int? ProposedDelayMinutes { get; set; }
+    public IncidentStatus Status { get; set; } = IncidentStatus.Open;
+    public Guid ReportedByUserId { get; set; }
+    public AppUser? ReportedBy { get; set; }
+    public DateTime ReportedAt { get; set; } = DateTime.Now;
+    public Guid? PreviousBusId { get; set; }
+    public Guid? ReplacementBusId { get; set; }
+    public Bus? ReplacementBus { get; set; }
+    public DateTime? ResolvedAt { get; set; }
+    public string? ResolutionNotes { get; set; }
 }

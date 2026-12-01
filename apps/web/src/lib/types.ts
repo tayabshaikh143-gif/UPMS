@@ -95,6 +95,28 @@ export type VendorSettlementDto = {
   createdAt: string
 }
 
+export type IncidentDto = {
+  id: string
+  tripId: string
+  routeCode: string
+  routeName: string
+  origin: string
+  destination: string
+  departureAt: string
+  busRegistration: string | null
+  type: number
+  description: string
+  proposedDelayMinutes: number | null
+  status: number
+  reportedByName: string
+  reportedAt: string
+  previousBusRegistration: string | null
+  replacementBusRegistration: string | null
+  resolvedAt: string | null
+  resolutionNotes: string | null
+  activePassengers: number
+}
+
 export type NotificationDto = {
   id: string
   message: string

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api } from '../lib/api'
 import { formatDateTime } from '../lib/format'
-import type { StaffPassengerDto, StaffTripDetailDto, StaffTripDto } from '../lib/types'
+import type { IncidentDto, StaffPassengerDto, StaffTripDetailDto, StaffTripDto } from '../lib/types'
 import {
   Badge,
   Button,
@@ -14,6 +14,7 @@ import {
   Input,
   Loading,
   PageHeader,
+  Select,
   Table,
   Td,
   Th,
@@ -66,6 +67,9 @@ export function StaffPortalPage() {
   const [passengerName, setPassengerName] = useState('')
   const [passengerPhone, setPassengerPhone] = useState('')
   const [amount, setAmount] = useState('')
+  const [incidentType, setIncidentType] = useState('0')
+  const [incidentDescription, setIncidentDescription] = useState('')
+  const [incidentMinutes, setIncidentMinutes] = useState('15')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
@@ -148,6 +152,30 @@ export function StaffPortalPage() {
     event.preventDefault()
     setNotice('')
     issueOfflineTicket.mutate()
+  }
+
+  const reportIncident = useMutation({
+    mutationFn: async () => {
+      await api.post<IncidentDto>('/api/incidents', {
+        tripId: selectedTripId,
+        type: Number(incidentType),
+        description: incidentDescription,
+        delayMinutes: incidentType === '0' ? Number(incidentMinutes) : null,
+      })
+    },
+    onSuccess: async () => {
+      setError('')
+      setNotice('Incident reported. The administrator has been notified.')
+      setIncidentDescription('')
+      await queryClient.invalidateQueries({ queryKey: ['incidents'] })
+    },
+    onError: (err) => setError(err instanceof Error ? err.message : 'Could not report the incident'),
+  })
+
+  function reportIncidentSubmit(event: FormEvent) {
+    event.preventDefault()
+    setNotice('')
+    reportIncident.mutate()
   }
 
   const trip = detail.data?.trip
@@ -262,6 +290,67 @@ export function StaffPortalPage() {
                       </div>
                     </div>
                   </div>
+                </Card>
+
+                <Card className="mb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-sm font-semibold text-ink">Report an incident</h2>
+                    <Badge tone={trip.status >= 2 ? 'danger' : 'neutral'}>
+                      {trip.status >= 2 ? 'Trip closed' : 'Delay or breakdown'}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-xs text-muted">
+                    Delays and breakdowns go to the administrator's incident queue. Passengers are
+                    notified when the administrator applies a change.
+                  </p>
+
+                  <form
+                    className="mt-4 grid gap-3 sm:grid-cols-[150px_1fr_120px_auto]"
+                    onSubmit={reportIncidentSubmit}
+                  >
+                    <Field label="Type">
+                      <Select
+                        value={incidentType}
+                        onChange={(e) => setIncidentType(e.target.value)}
+                        disabled={trip.status >= 2 || reportIncident.isPending}
+                      >
+                        <option value="0">Delay</option>
+                        <option value="1">Breakdown</option>
+                      </Select>
+                    </Field>
+                    <Field label="What happened">
+                      <Input
+                        value={incidentDescription}
+                        onChange={(e) => setIncidentDescription(e.target.value)}
+                        placeholder="Traffic on the highway / engine failure"
+                        disabled={trip.status >= 2 || reportIncident.isPending}
+                        required
+                      />
+                    </Field>
+                    {incidentType === '0' && (
+                      <Field label="Minutes">
+                        <Input
+                          type="number"
+                          min={1}
+                          max={600}
+                          value={incidentMinutes}
+                          onChange={(e) => setIncidentMinutes(e.target.value)}
+                          disabled={trip.status >= 2 || reportIncident.isPending}
+                          required
+                        />
+                      </Field>
+                    )}
+                    <div className="flex items-end">
+                      <Button
+                        type="submit"
+                        variant="secondary"
+                        className="w-full"
+                        disabled={trip.status >= 2 || reportIncident.isPending}
+                      >
+                        {reportIncident.isPending ? 'Reporting…' : 'Report'}
+                      </Button>
+                    </div>
+                  </form>
                 </Card>
 
                 <Card className="mb-5">

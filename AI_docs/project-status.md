@@ -20,7 +20,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
 | 6 | Architecture and UI/UX wireframes | pending |
 | 7 | Technology stack confirmation | confirmed — React 19 + ASP.NET Core 8 + EF Core 8 + SQL Server LocalDB |
-| 8 | Implementation and testing | in progress - Slices 1-2 + SRS v1.1 alignment + vendor onboarding + staff boarding + staff directory committed |
+| 8 | Implementation and testing | in progress - Slices 1-2 + SRS v1.1 alignment + vendor onboarding + staff boarding + staff directory + notifications/audit + incidents committed |
 
 ## Repository
 
@@ -138,6 +138,20 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
   badge `1` -> marked read; `read-all` on a clean list returns `updated 0`;
   unknown notification `404`; anonymous `401`; passenger on `/audit` is
   redirected to `/book`; audit search for `Staff` returns only staff actions.
+- Incidents are live. `Incident` entity and migration `AddIncidents`; staff report
+  a delay (proposed minutes) or a breakdown from the boarding console; the report
+  notifies every administrator. Admin `/incidents` can apply the delay, assign a
+  replacement bus, cancel the trip from the incident, or resolve it with a note.
+- Replacement buses must be active with enough capacity for the active bookings
+  and offline tickets; bookings stay on the same trip and the previous bus is kept
+  on the incident. Delay, replacement and incident cancellation notify affected
+  passengers; all three write audit rows.
+- Live incident verification: report delay `201` + admin notification; duplicate
+  open incident `409`; apply 45-minute delay moves departure 09:00 -> 09:45, sets
+  a scheduled trip to `Delayed`, and notifies; breakdown on a 2-passenger trip
+  rejects a 1-seat bus `409` and accepts a 32-seat bus, keeping both bookings;
+  cancel from incident refunds both bookings and notifies; resolve closes with a
+  note; passenger report `403`.
 
 ## Decisions fixed in SRS v1.1
 
@@ -176,8 +190,12 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 - Architecture and UI/UX wireframes (Step 6).
 - Reconcile remaining code with SRS v1.1: staff/trip assignment admin UI,
   vendor bus maintenance and audit coverage for all admin actions.
-- Slice 3 remaining: incidents/replacement bus and operational reports; staff
-  boarding and offline ticket sales are implemented.
+- Slice 3 remaining: operational reports. Staff boarding, offline ticket sales
+  and incidents/replacement bus are implemented.
+- Incidents follow-ups: vendor-side incident reporting (SRS allows vendors to
+  report), route suitability for a replacement bus (buses are not linked to
+  routes), and a dedicated `TripVehicleAssignment` history table (the previous
+  bus is currently stored on the incident).
 - Decide whether to remove demo/test rows and test bookings from the LocalDB
   database.
 - Decide what to do with the 12 MB raw session export in `AI_docs/sessions/`

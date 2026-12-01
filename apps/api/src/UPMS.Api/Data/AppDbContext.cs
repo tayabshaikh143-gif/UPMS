@@ -25,6 +25,7 @@ public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
     public DbSet<TripStaffAssignment> TripStaffAssignments => Set<TripStaffAssignment>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<OfflineTicket> OfflineTickets => Set<OfflineTicket>();
+    public DbSet<Incident> Incidents => Set<Incident>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -152,6 +153,17 @@ public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
             e.Property(x => x.Amount).HasPrecision(10, 2);
             e.HasOne(x => x.Trip).WithMany(x => x.OfflineTickets).HasForeignKey(x => x.TripId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.IssuedByUser).WithMany().HasForeignKey(x => x.IssuedByUserId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<Incident>(e =>
+        {
+            e.Property(x => x.Description).HasMaxLength(500).IsRequired();
+            e.Property(x => x.ResolutionNotes).HasMaxLength(500);
+            e.HasIndex(x => new { x.TripId, x.Status });
+            e.HasIndex(x => x.ReportedAt);
+            e.HasOne(x => x.Trip).WithMany(x => x.Incidents).HasForeignKey(x => x.TripId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.ReportedBy).WithMany().HasForeignKey(x => x.ReportedByUserId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.ReplacementBus).WithMany().HasForeignKey(x => x.ReplacementBusId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

@@ -70,6 +70,12 @@ Change the seed values in `appsettings.json` before any real deployment.
 | POST | `/api/staff-members` | Admin (creates the login and the staff profile) |
 | PUT | `/api/staff-members/{id}` | Admin (name, email, phone, employee no, position) |
 | POST | `/api/staff-members/{id}/status` | Admin (activate/deactivate) |
+| GET | `/api/incidents?includeResolved=` | Admin, Staff (open by default) |
+| POST | `/api/incidents` | Staff, Admin (delay or breakdown report) |
+| POST | `/api/incidents/{id}/delay` | Admin (moves departure, notifies passengers) |
+| POST | `/api/incidents/{id}/replacement` | Admin (assigns a replacement bus to the same trip) |
+| POST | `/api/incidents/{id}/cancel-trip` | Admin (cancels, refunds and notifies) |
+| POST | `/api/incidents/{id}/resolve` | Admin (close with a note) |
 
 Catalog writes validate references and uniqueness: duplicate route codes or bus
 registrations return `409 Conflict` with a readable `message`, missing routes or
@@ -144,6 +150,21 @@ Booking rules in this slice:
   entries both show a readable person.
 - Notifications are in-app: a cancelled trip notifies every affected passenger.
   `POST /api/notifications/read-all` returns `{ "updated": n }`.
+- Incidents: staff or an administrator reports a delay (with proposed minutes) or
+  a breakdown. One open incident per trip at a time; the report notifies every
+  administrator. An administrator can apply the delay (departure time moves by
+  the given minutes and a scheduled trip becomes `Delayed`), assign a replacement
+  bus, cancel the trip, or resolve the incident with a note.
+- Replacement buses must be active and have capacity for every active booking and
+  offline ticket on the trip; bookings stay on the same trip. The previous bus is
+  kept on the incident as `PreviousBusId` and shown in the incident history,
+  because trips currently store a single bus and there is no separate
+  `TripVehicleAssignment` table in code yet.
+- Applying a delay, assigning a replacement bus and cancelling from an incident
+  notify the affected passengers and write audit rows (`TripDelayed`,
+  `ReplacementBusAssigned`, `IncidentTripCancelled`).
+- Still open: vendor-side incident reporting and route suitability checks for a
+  replacement bus (buses are not linked to routes).
 - Registration accepts an optional phone number for later offline-ticket use.
 
 ## Database

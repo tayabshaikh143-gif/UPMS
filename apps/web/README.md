@@ -54,6 +54,7 @@ Demo passenger: `student@upms.local` / `Student@123`.
 | `/trips` | Trips | Admin create/edit/delete, bus assignment, seat counts, cancellation reason |
 | `/bookings` | Bookings | Admin list of all reservations |
 | `/staff-members` | Staff | Admin staff directory: create accounts, edit details, activate/deactivate |
+| `/incidents` | Incidents | Admin queue: apply a delay, assign a replacement bus, cancel the trip or resolve |
 | `/audit` | Audit log | Admin read-only activity list with search and row count |
 | `/notifications` | Notifications | In-app trip and booking updates, mark one or all as read |
 | `/book` | Book a trip | Passenger trip cards with search, stops, online/cash booking |
@@ -90,3 +91,9 @@ guarded in the router; the API still enforces authorization on every request.
   The list refetches every minute and on window focus.
 - `/audit` is read-only for administrators: newest first, search across actor,
   action, entity and details, and a 100/200/500 row selector.
+- The boarding console has a "Report an incident" form for the selected trip
+  (delay with minutes, or breakdown). The administrator sees it on `/incidents`
+  and can apply the delay, assign a replacement bus, cancel the trip or resolve
+  it. Passengers get a bell notification for every change.
+- `/incidents` shows open incidents by default; "Show resolved too" includes the
+  history with resolution notes and the previous → replacement bus.
