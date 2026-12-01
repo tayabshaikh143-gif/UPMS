@@ -1,17 +1,17 @@
 # Graph Report - UPMS  (2026-12-01)
 
 ## Corpus Check
-- 159 files · ~1,737,505 words
+- 162 files · ~1,740,156 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 49 file(s) not represented in the graph (top: .csv 37, (none) 7, .css 3)
 
 ## Summary
-- 3123 nodes · 7956 edges · 125 communities (103 shown, 22 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 280 edges (avg confidence: 0.85)
+- 3159 nodes · 8095 edges · 129 communities (103 shown, 26 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 281 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48b50f2e`
+- Built from commit: `e8d3e68f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -46,7 +46,7 @@
 - initPageChat
 - design_system.py
 - connectSSE
-- CatalogDtos.cs
+- test_data_contracts.py
 - AppDbContext
 - showToast
 - report
@@ -60,10 +60,10 @@
 - ref_node_fs
 - parseColor
 - http
-- Booking
+- DateTime
 - Payment
-- excalidraw_extract.py
-- format_ascii_box
+- types.ts
+- design_system.py
 - RtlCliTest
 - mountSvelteComponentVariant
 - DesignSystemGenerator
@@ -75,7 +75,7 @@
 - showToast
 - capture.mjs
 - createLiveBrowserSessionState
-- re
+- OfflineTicket
 - compilerOptions
 - package.json
 - install.mjs
@@ -92,7 +92,7 @@
 - UPMS.Api.csproj
 - install-hook.mjs
 - argparse
-- Task
+- IncidentsController
 - selector_list_parts
 - interface
 - tailwind-fail/Hero.tsx
@@ -111,27 +111,31 @@
 - tsconfig.json
 - types.ts
 - test_design_system_mode.py
-- Program.cs
+- Clock
 - Task
 - Incident
 - HttpPost
 - BM25
 - AuditLog
 - react
-- _er_declaration
-- NotificationsController
-- StaffMembersController
-- MyBookings.tsx
+- IncidentDtos.cs
+- ControllerBase
+- BookingService
+- _normalize
 - TestTextLayoutDataContracts
-- Badge
+- ui.tsx
 - BookingExpiryService
 - AuthContext.tsx
+- BookingOptions
 - detect_domain
-- Incidents.tsx
+- Badge
 - test_skill_script_paths.py
 - TestMetricMath
-- StaffMembersPage
+- _row_identities
 - TestFixtureValidation
+- read_rows
+- TestImeGuidance
+- tailwind-pass/Hero.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `report()` - 90 edges
@@ -154,33 +158,33 @@
   skills/impeccable/scripts/live-browser.js → skills/impeccable/scripts/live-browser-dom.js
 - `removalOriginalText()` --indirect_call--> `own()`  [INFERRED]
   skills/impeccable/scripts/live-browser.js → skills/impeccable/scripts/live-browser-dom.js
-- `BusesController` --references--> `AppDbContext`  [EXTRACTED]
-  apps/api/src/UPMS.Api/Catalog/BusesController.cs → apps/api/src/UPMS.Api/Data/AppDbContext.cs
+- `Home()` --calls--> `Dashboard()`  [EXTRACTED]
+  apps/web/src/App.tsx → apps/web/src/pages/Dashboard.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (125 total, 22 thin omitted)
+## Communities (129 total, 26 thin omitted)
 
 ### Community 0 - "mermaid_extract.py"
-Cohesion: 0.08
-Nodes (27): analyze(), _block_summary(), _configure_stdout_utf8(), digest(), Edge, _escape_markdown(), _escape_table(), ExtractError (+19 more)
+Cohesion: 0.06
+Nodes (52): analyze(), _block_summary(), classify_shape(), clean_label(), _configure_stdout_utf8(), Diagram, digest(), _discard_nonsemantic() (+44 more)
 
 ### Community 1 - "drawio_extract.py"
-Cohesion: 0.08
-Nodes (31): _aligned(), analyze(), classify_shape(), clean_label(), _configure_stdout_utf8(), _decompress_limited(), digest(), Edge (+23 more)
+Cohesion: 0.05
+Nodes (51): _aligned(), analyze(), classify_shape(), clean_label(), _configure_stdout_utf8(), _decompress_limited(), digest(), Edge (+43 more)
 
 ### Community 2 - "self_check.py"
 Cohesion: 0.07
 Nodes (26): BalanceParser, canonical_controller(), check_css_references(), check_document_completeness(), check_motion(), check_scripts(), check_svgs(), check_viewbox() (+18 more)
 
 ### Community 3 - "ActionResult"
-Cohesion: 0.14
-Nodes (4): AuditLogDto, BookingDto, BookingsController, VendorsController
+Cohesion: 0.15
+Nodes (4): BookingDto, BookingsController, BusDto, VendorsController
 
 ### Community 4 - "usecase_diagram.py"
-Cohesion: 0.10
-Nodes (18): escape(), _boxes_overlap(), choose_grid(), Diagram, die(), Ellipse, find_browser(), _has_cycle() (+10 more)
+Cohesion: 0.16
+Nodes (7): escape(), _boxes_overlap(), choose_grid(), Diagram, Ellipse, text_width(), wrap_text()
 
 ### Community 5 - "_diagram_css_leaf"
 Cohesion: 0.21
@@ -251,8 +255,8 @@ Cohesion: 0.06
 Nodes (84): applyEditing(), beginNewLiveConfiguration(), buildInsertPlaceholderSnapshotFromDom(), buildLocatorForLeaf(), buildPickedAnchorSnapshot(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure() (+76 more)
 
 ### Community 22 - "validate_data.py"
-Cohesion: 0.06
-Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+35 more)
+Cohesion: 0.07
+Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+35 more)
 
 ### Community 23 - "el"
 Cohesion: 0.07
@@ -275,16 +279,16 @@ Cohesion: 0.08
 Nodes (51): agentHasWorkInFlight(), armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer() (+43 more)
 
 ### Community 28 - "design_system.py"
-Cohesion: 0.07
-Nodes (11): _detect_page_type(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides(), persist_design_system(), safe_slug(), _write_persisted_file(), format_output() (+3 more)
+Cohesion: 0.09
+Nodes (13): read_rows(), read_rows(), die(), find_browser(), _has_cycle(), visit(), load_spec(), main() (+5 more)
 
 ### Community 29 - "connectSSE"
 Cohesion: 0.08
 Nodes (48): agentStatusText(), applyLiveBarPreference(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), connectSSE(), cursorForInsertAxis(), designPanelCss() (+40 more)
 
-### Community 30 - "CatalogDtos.cs"
-Cohesion: 0.16
-Nodes (6): RouteDetailDto, RouteStopDto, TripDto, TripRequest, VendorTripDto, TripsController
+### Community 30 - "test_data_contracts.py"
+Cohesion: 0.09
+Nodes (10): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), read_rows(), split_values(), style_identities(), TestGeneratedCatalogContract (+2 more)
 
 ### Community 31 - "AppDbContext"
 Cohesion: 0.04
@@ -299,20 +303,20 @@ Cohesion: 0.08
 Nodes (40): applyWaivers(), appSkip(), baseGate(), check10(), check10Motion(), check11(), check15(), check17() (+32 more)
 
 ### Community 34 - "search"
-Cohesion: 0.06
-Nodes (10): _normalize_rtl_level(), _rtl_row_filter(), search(), _style_search_destination(), TestSearchDomains, TestImeGuidance, read_rows(), RtlDataContractTest (+2 more)
+Cohesion: 0.10
+Nodes (4): search(), TestSearchDomains, RtlFilterTest, TestStyleTaxonomy
 
 ### Community 35 - "resolveVars"
 Cohesion: 0.11
 Nodes (39): baseSelector(), check1(), check11Lift(), check12(), check15Fade(), check23(), check24a(), check37() (+31 more)
 
 ### Community 36 - "search_stack"
-Cohesion: 0.08
-Nodes (9): _project_row(), search_stack(), _valid_max_results(), TestDiagnosticsContracts, _rows(), TestNativeDesktopStackFreshness, TestTextLayoutRetrieval, _rows() (+1 more)
+Cohesion: 0.09
+Nodes (7): search_stack(), TestDiagnosticsContracts, _rows(), TestNativeDesktopStackFreshness, TestTextLayoutRetrieval, _rows(), TestWebStackFreshness
 
 ### Community 37 - "core.py"
 Cohesion: 0.07
-Nodes (23): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature(), _get_bm25(), _legacy_successor_guidance() (+15 more)
+Nodes (19): _contains_phrase(), _domain_keywords(), _exact_stack_identifier(), _file_signature(), _load_csv(), _load_csv_snapshot(), _load_product_keywords(), _load_rows_or_empty() (+11 more)
 
 ### Community 38 - "getAttr"
 Cohesion: 0.12
@@ -323,8 +327,8 @@ Cohesion: 0.18
 Nodes (19): applyPlaceholderDimensions(), beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+11 more)
 
 ### Community 40 - "MigrationBuilder"
-Cohesion: 0.13
-Nodes (7): InitialCreate, AddBookings, AddSrsV11Alignment, BusActiveDefault, AddPaymentAuditVendorPhase2, AddIncidents, AppDbContextModelSnapshot
+Cohesion: 0.10
+Nodes (8): InitialCreate, AddBookings, AddSrsV11Alignment, BusActiveDefault, AddPaymentAuditVendorPhase2, AddIncidents, AppDbContextModelSnapshot, UPMS.Api.Migrations
 
 ### Community 41 - "ref_node_fs"
 Cohesion: 0.12
@@ -338,41 +342,41 @@ Nodes (30): bannedGradient(), check2(), check29Glow(), check48(), check65(), che
 Cohesion: 0.07
 Nodes (28): ASPNETCORE_ENVIRONMENT, applicationUrl, commandName, dotnetRunMessages, environmentVariables, launchBrowser, launchUrl, applicationUrl (+20 more)
 
-### Community 44 - "Booking"
-Cohesion: 0.08
-Nodes (24): Bookings, Booking, Amount, BoardedAt, CancelledAt, CreatedAt, ExpiredAt, Id (+16 more)
+### Community 44 - "DateTime"
+Cohesion: 0.14
+Nodes (8): IncidentDto, ReportSummaryDto, RouteReportDto, TripReportDto, VendorReportDto, ReportsController, TripMetric, UPMS.Api.Reports
 
 ### Community 45 - "Payment"
 Cohesion: 0.12
 Nodes (17): Refunds, Refund, Amount, Booking, BookingId, CreatedAt, Id, Payment (+9 more)
 
-### Community 46 - "excalidraw_extract.py"
-Cohesion: 0.14
-Nodes (20): analyze(), clean_label(), _configure_stdout_utf8(), digest(), Edge, _escape_inline(), _escape_markdown(), _escape_table() (+12 more)
+### Community 46 - "types.ts"
+Cohesion: 0.10
+Nodes (26): Empty(), AuditLogDto, AuthResponse, AuthUser, ReportSummaryDto, Role, RouteReportDto, RouteStopDto (+18 more)
 
-### Community 47 - "format_ascii_box"
-Cohesion: 0.13
-Nodes (9): ansi_ljust(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels(), section_header() (+1 more)
+### Community 47 - "design_system.py"
+Cohesion: 0.06
+Nodes (19): ansi_ljust(), _detect_page_type(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), format_page_override_md(), generate_design_system() (+11 more)
 
 ### Community 49 - "mountSvelteComponentVariant"
 Cohesion: 0.12
 Nodes (26): acceptedDomAlreadyClean(), clearHandledWrapperReloadStamp(), commitAcceptedSvelteComponentToDom(), commitAcceptedVariantToDom(), componentModuleCandidates(), deferredRecoverySuperseded(), describeMountFailure(), detectDevServerBase() (+18 more)
 
 ### Community 50 - "DesignSystemGenerator"
-Cohesion: 0.06
-Nodes (14): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows() (+6 more)
+Cohesion: 0.11
+Nodes (3): DesignSystemGenerator, TestReasoningMatch, TestReasoningContract
 
 ### Community 51 - "Notification"
 Cohesion: 0.07
 Nodes (25): JwtOptions, Audience, ExpiryHours, Issuer, Key, JwtService, Notifications, AppUser (+17 more)
 
 ### Community 52 - "Loading"
-Cohesion: 0.17
-Nodes (25): Loading(), PageHeader(), Table(), Td(), Th(), formatDateTime(), RouteDto, TripDto (+17 more)
+Cohesion: 0.19
+Nodes (25): TicketReceipt(), Loading(), PageHeader(), Table(), Td(), Th(), BOARDING_START_MINUTES, bookingStatusLabels (+17 more)
 
 ### Community 53 - "UPMS.Api.Data"
-Cohesion: 0.13
-Nodes (4): UPMS.Api.Catalog, UPMS.Api.Migrations, UPMS.Api.Bookings, UPMS.Api.Data
+Cohesion: 0.14
+Nodes (4): UPMS.Api.Auth, UPMS.Api.Catalog, UPMS.Api.Bookings, UPMS.Api.Data
 
 ### Community 54 - "createLiveBrowserDomHelpers"
 Cohesion: 0.16
@@ -394,9 +398,9 @@ Nodes (15): argv, chrome, CHROMES, HERE, isUrl, made, out, roots (+7 more)
 Cohesion: 0.19
 Nodes (17): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+9 more)
 
-### Community 59 - "re"
-Cohesion: 0.13
-Nodes (21): classify_shape(), clean_label(), Diagram, _discard_nonsemantic(), _edge_operators(), _endpoint_group(), _er_table(), _finalize_degrees() (+13 more)
+### Community 59 - "OfflineTicket"
+Cohesion: 0.11
+Nodes (19): OfflineTickets, OfflineTicket, Amount, Id, IssuedAt, IssuedByUser, IssuedByUserId, Method (+11 more)
 
 ### Community 60 - "compilerOptions"
 Cohesion: 0.10
@@ -440,11 +444,11 @@ Nodes (12): checkComponentText(), checkTailwind(), closeIndex(), compInner(), di
 
 ### Community 71 - "OfflineTicket"
 Cohesion: 0.05
-Nodes (41): OfflineTickets, Payments, OfflineTicket, Amount, Id, IssuedAt, IssuedByUser, IssuedByUserId (+33 more)
+Nodes (40): Bookings, Payments, Booking, Amount, BoardedAt, CancelledAt, CreatedAt, ExpiredAt (+32 more)
 
 ### Community 72 - "CatalogDtos.cs"
-Cohesion: 0.09
-Nodes (11): BusDto, BusRequest, RouteDto, RouteStopNameRequest, RouteStopRequest, StopDto, VendorDto, VendorProfileDto (+3 more)
+Cohesion: 0.07
+Nodes (15): RouteDetailDto, RouteDto, RouteStopDto, RouteStopNameRequest, RouteStopRequest, StopDto, TripDto, TripRequest (+7 more)
 
 ### Community 74 - "UPMS.Api.csproj"
 Cohesion: 0.20
@@ -457,10 +461,6 @@ Nodes (6): args, HERE, hookEntry, ourHook(), settings, withoutOurs()
 ### Community 76 - "argparse"
 Cohesion: 0.39
 Nodes (3): exact_size_scale(), main(), rasterize()
-
-### Community 77 - "Task"
-Cohesion: 0.10
-Nodes (4): AuditService, BookingActionResult, BookingService, IncidentsController
 
 ### Community 78 - "selector_list_parts"
 Cohesion: 0.25
@@ -491,12 +491,12 @@ Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
 ### Community 87 - "AuthController"
-Cohesion: 0.08
-Nodes (8): AuthController, AuthResponse, LoginRequest, RegisterRequest, RegisterVendorRequest, ActiveStaffFilter, AuditController, Seed
+Cohesion: 0.09
+Nodes (7): AuthController, AuthResponse, LoginRequest, RegisterRequest, RegisterVendorRequest, ActiveStaffFilter, Seed
 
 ### Community 89 - "App.tsx"
-Cohesion: 0.15
-Nodes (22): AdminOnly(), App(), Home(), Protected(), StaffOnly(), VendorOnly(), useAuth(), Button() (+14 more)
+Cohesion: 0.21
+Nodes (11): AdminOnly(), App(), Home(), Protected(), StaffOnly(), VendorOnly(), useAuth(), AppLayout() (+3 more)
 
 ### Community 90 - "interface"
 Cohesion: 0.50
@@ -504,95 +504,99 @@ Nodes (3): interface, display_name, short_description
 
 ### Community 92 - "Vendor"
 Cohesion: 0.04
-Nodes (51): Buses, Vendors, VendorSettlements, Bus, Active, Capacity, Id, Ownership (+43 more)
+Nodes (57): Buses, Vendors, VendorSettlements, BookingStatus, Boarded, Cancelled, Confirmed, Expired (+49 more)
 
 ### Community 94 - "types.ts"
-Cohesion: 0.11
-Nodes (19): AuditLogDto, AuthResponse, AuthUser, Role, RouteStopDto, StaffPassengerDto, StaffTripDetailDto, StaffTripDto (+11 more)
+Cohesion: 0.16
+Nodes (13): StaffPassengerDto, StaffTripDetailDto, StaffTripDto, bookingStatusLabels, methodLabels, offlineStatusLabels, passengerStatusLabel(), passengerTone() (+5 more)
 
 ### Community 96 - "test_design_system_mode.py"
 Cohesion: 0.06
 Nodes (16): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), format_master_md(), _palette_is_dark(), _query_wants_dark(), _relative_luminance() (+8 more)
 
-### Community 101 - "Program.cs"
-Cohesion: 0.11
-Nodes (11): BookingOptions, BoardingStartMinutes, CancellationCutoffMinutes, CashNoShowMinutes, OnlinePaymentHoldMinutes, TimeZoneId, Clock, Now (+3 more)
+### Community 101 - "Clock"
+Cohesion: 0.38
+Nodes (4): Clock, Now, IClock, Now
 
 ### Community 103 - "Task"
-Cohesion: 0.17
-Nodes (5): BusesController, RouteRequest, StopRequest, RoutesController, StopsController
+Cohesion: 0.13
+Nodes (6): BusesController, BusRequest, RouteRequest, StopRequest, RoutesController, StopsController
 
 ### Community 104 - "Incident"
-Cohesion: 0.06
-Nodes (30): ApplyDelayRequest, AssignReplacementRequest, CancelTripFromIncidentRequest, IncidentDto, ReportIncidentRequest, ResolveIncidentRequest, Incidents, Incident (+22 more)
+Cohesion: 0.10
+Nodes (21): Incidents, Incident, Description, Id, PreviousBusId, ProposedDelayMinutes, ReplacementBus, ReplacementBusId (+13 more)
 
 ### Community 105 - "HttpPost"
-Cohesion: 0.14
-Nodes (5): StaffController, OfflineTicketRequest, StaffPassengerDto, StaffTripDetailDto, StaffTripDto
+Cohesion: 0.09
+Nodes (11): CreateBookingRequest, StaffController, OfflineTicketRequest, StaffPassengerDto, StaffTripDetailDto, StaffTripDto, CreateStaffMemberRequest, StaffMemberDto (+3 more)
 
 ### Community 108 - "BM25"
-Cohesion: 0.14
-Nodes (4): BM25, _suggest_identities(), TestBm25CoreBehavior, TestTokenizer
+Cohesion: 0.16
+Nodes (5): BM25, _get_bm25(), _suggest_identities(), TestBm25CoreBehavior, TestTokenizer
 
 ### Community 109 - "AuditLog"
 Cohesion: 0.20
 Nodes (10): AuditLogs, AuditLog, Action, ActorId, ActorName, At, Details, Entity (+2 more)
 
 ### Community 110 - "react"
-Cohesion: 0.13
-Nodes (13): dependencies, lucide-react@^1.73.0, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.5, @tanstack/react-query@^5.107.1, StaffMemberDto, queryClient (+5 more)
+Cohesion: 0.15
+Nodes (15): dependencies, lucide-react@^1.73.0, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.5, @tanstack/react-query@^5.107.1, NotificationBell(), useNotifications() (+7 more)
 
-### Community 111 - "_er_declaration"
-Cohesion: 0.25
-Nodes (4): _er_declaration(), _er_entity(), _er_label(), _er_name()
+### Community 111 - "IncidentDtos.cs"
+Cohesion: 0.14
+Nodes (8): ApplyDelayRequest, AssignReplacementRequest, CancelTripFromIncidentRequest, ReportIncidentRequest, ResolveIncidentRequest, IncidentType, Breakdown, Delay
 
-### Community 113 - "StaffMembersController"
-Cohesion: 0.17
-Nodes (6): CreateBookingRequest, CreateStaffMemberRequest, StaffMemberDto, StaffMemberStatusRequest, UpdateStaffMemberRequest, StaffMembersController
+### Community 112 - "ControllerBase"
+Cohesion: 0.14
+Nodes (5): AuditController, AuditLogDto, AuditService, NotificationDto, NotificationsController
 
-### Community 114 - "MyBookings.tsx"
-Cohesion: 0.25
-Nodes (13): TicketReceipt(), BOARDING_START_MINUTES, bookingStatusLabels, bookingStatusTone(), CANCELLATION_CUTOFF_MINUTES, CASH_NO_SHOW_MINUTES, paymentMethodLabels, paymentStatusLabel() (+5 more)
+### Community 114 - "_normalize"
+Cohesion: 0.22
+Nodes (5): _exact_match_diagnostic(), _legacy_successor_guidance(), _normalize(), _stack_query_requests_legacy(), _stack_row_filter()
 
-### Community 116 - "Badge"
-Cohesion: 0.23
-Nodes (14): adminNav, AppLayout(), passengerNav, staffNav, vendorNav, NotificationBell(), useNotifications(), Badge() (+6 more)
+### Community 116 - "ui.tsx"
+Cohesion: 0.18
+Nodes (19): adminNav, passengerNav, staffNav, vendorNav, Button(), Card(), cx(), Field() (+11 more)
 
 ### Community 118 - "AuthContext.tsx"
-Cohesion: 0.25
-Nodes (12): AuthContext, AuthProvider(), AuthState, api, ApiError, getStoredUser(), getToken(), request() (+4 more)
+Cohesion: 0.17
+Nodes (17): AuthContext, AuthProvider(), AuthState, api, ApiError, getStoredUser(), getToken(), request() (+9 more)
 
-### Community 121 - "Incidents.tsx"
-Cohesion: 0.24
-Nodes (7): BusDto, IncidentDto, IncidentsPage(), statusLabels, statusTone(), typeLabels, typeTone()
+### Community 119 - "BookingOptions"
+Cohesion: 0.33
+Nodes (6): BookingOptions, BoardingStartMinutes, CancellationCutoffMinutes, CashNoShowMinutes, OnlinePaymentHoldMinutes, TimeZoneId
+
+### Community 121 - "Badge"
+Cohesion: 0.15
+Nodes (12): Badge(), Select(), BusDto, IncidentDto, VendorDto, BusesPage(), IncidentsPage(), statusLabels (+4 more)
 
 ### Community 122 - "test_skill_script_paths.py"
 Cohesion: 0.38
 Nodes (3): resolve(), shipped_invocations(), SkillScriptPathsTest
 
-### Community 124 - "StaffMembersPage"
-Cohesion: 0.67
-Nodes (3): StaffMembersPage(), resetForm(), startCreate()
+### Community 124 - "_row_identities"
+Cohesion: 0.33
+Nodes (3): _exact_row_identity(), _row_identities(), _style_identity()
 
 ## Knowledge Gaps
-- **214 isolated node(s):** `Now`, `Now`, `Description`, `Id`, `PreviousBusId` (+209 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 972 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **214 isolated node(s):** `BoardingStartMinutes`, `CancellationCutoffMinutes`, `CashNoShowMinutes`, `OnlinePaymentHoldMinutes`, `TimeZoneId` (+209 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 979 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `OfflineTicket` connect `OfflineTicket` to `MigrationBuilder`, `StaffMembersController`, `Notification`, `Vendor`, `AppDbContext`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `Now`, `Now`, `Description` to the rest of the system?**
+- **Why does `Booking` connect `OfflineTicket` to `ActionResult`, `HttpPost`, `DateTime`, `Payment`, `Notification`, `Vendor`, `AppDbContext`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **What connects `BoardingStartMinutes`, `CancellationCutoffMinutes`, `CashNoShowMinutes` to the rest of the system?**
   _214 weakly-connected nodes found - possible missing edges._
 - **Should `mermaid_extract.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08309178743961353 - nodes in this community are weakly interconnected._
-- **Why does `Booking` connect `Booking` to `ActionResult`, `OfflineTicket`, `MigrationBuilder`, `Payment`, `StaffMembersController`, `Notification`, `Vendor`, `AppDbContext`?**
+  _Cohesion score 0.059097127222982215 - nodes in this community are weakly interconnected._
+- **Why does `TripStaffAssignment` connect `AppDbContext` to `HttpPost`, `Vendor`, `DateTime`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `drawio_extract.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08116883116883117 - nodes in this community are weakly interconnected._
-- **Why does `TripStaffAssignment` connect `AppDbContext` to `MigrationBuilder`, `StaffMembersController`, `Vendor`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+  _Cohesion score 0.05040611562350693 - nodes in this community are weakly interconnected._
+- **Why does `Trip` connect `AppDbContext` to `OfflineTicket`, `Incident`, `HttpPost`, `DateTime`, `Notification`, `OfflineTicket`, `Vendor`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `self_check.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06857142857142857 - nodes in this community are weakly interconnected._

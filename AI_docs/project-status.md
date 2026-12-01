@@ -20,7 +20,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
 | 6 | Architecture and UI/UX wireframes | pending |
 | 7 | Technology stack confirmation | confirmed — React 19 + ASP.NET Core 8 + EF Core 8 + SQL Server LocalDB |
-| 8 | Implementation and testing | in progress - Slices 1-2 + SRS v1.1 alignment + vendor onboarding + staff boarding + staff directory + notifications/audit + incidents committed |
+| 8 | Implementation and testing | in progress - Slices 1-3 complete (catalog, bookings, vendor, staff, notifications, incidents, reports) |
 
 ## Repository
 
@@ -153,6 +153,16 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
   rejects a 1-seat bus `409` and accepts a 32-seat bus, keeping both bookings;
   cancel from incident refunds both bookings and notifies; resolve closes with a
   note; passenger report `403`.
+- Operational reports are live at `/reports` (Admin): period totals for trips,
+  seats, occupancy, bookings, cancellations, no-shows, offline sales, gross,
+  refunds, net and incidents; plus per-route, per-vendor (fare attribution +
+  monthly subscription status) and per-trip tables with CSV export. Period is the
+  trip departure day, defaults to the current month, and is capped at 366 days.
+- Live report verification: December totals 10 trips / 4 cancelled / 156 capacity
+  / 3 seats sold / 1.9% occupancy / Rs 960 gross / Rs 600 refunds / Rs 360 net /
+  8 incidents; vendor row for Indus Transport Services (3 trips, Rs 360 gross);
+  10 trip rows; empty range returns zeroed cards and empty tables; reversed range
+  `400`; range over 366 days `400`; passenger `403`; anonymous `401`.
 
 ## Decisions fixed in SRS v1.1
 
@@ -191,8 +201,8 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 - Architecture and UI/UX wireframes (Step 6).
 - Reconcile remaining code with SRS v1.1: staff/trip assignment admin UI,
   vendor bus maintenance and audit coverage for all admin actions.
-- Slice 3 remaining: operational reports. Staff boarding, offline ticket sales
-  and incidents/replacement bus are implemented.
+- Slice 3 is complete: staff boarding, offline ticket sales, incidents/replacement
+  bus and operational reports are implemented.
 - Incidents follow-ups: vendor-side incident reporting (SRS allows vendors to
   report), route suitability for a replacement bus (buses are not linked to
   routes), and a dedicated `TripVehicleAssignment` history table (the previous

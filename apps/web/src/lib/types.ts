@@ -95,6 +95,75 @@ export type VendorSettlementDto = {
   createdAt: string
 }
 
+export type ReportSummaryDto = {
+  from: string
+  to: string
+  trips: number
+  cancelledTrips: number
+  completedTrips: number
+  capacity: number
+  seatsSold: number
+  occupancy: number
+  bookings: number
+  boarded: number
+  cancelledBookings: number
+  noShows: number
+  offlineTickets: number
+  incidents: number
+  grossFares: number
+  refunds: number
+  netFares: number
+  offlineRevenue: number
+}
+
+export type RouteReportDto = {
+  routeId: string
+  code: string
+  name: string
+  trips: number
+  capacity: number
+  seatsSold: number
+  occupancy: number
+  grossFares: number
+  refunds: number
+  netFares: number
+}
+
+export type VendorReportDto = {
+  vendorId: string
+  name: string
+  trips: number
+  capacity: number
+  seatsSold: number
+  occupancy: number
+  grossFares: number
+  refunds: number
+  netFares: number
+  monthlySubscription: number
+  subscriptionStatus: number
+}
+
+export type TripReportDto = {
+  tripId: string
+  routeCode: string
+  routeName: string
+  departureAt: string
+  busRegistration: string | null
+  ownership: number
+  vendorName: string | null
+  status: number
+  capacity: number
+  seatsSold: number
+  occupancy: number
+  grossFares: number
+  refunds: number
+  netFares: number
+  bookings: number
+  cancelledBookings: number
+  noShows: number
+  offlineTickets: number
+}
+
 export type IncidentDto = {
   id: string
   tripId: string

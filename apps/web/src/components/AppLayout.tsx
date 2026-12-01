@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  BarChart3,
   Bus,
   Building2,
   ClipboardCheck,
@@ -28,6 +29,7 @@ const adminNav = [
   { to: '/trips', label: 'Trips', icon: Navigation },
   { to: '/bookings', label: 'Bookings', icon: Ticket },
   { to: '/incidents', label: 'Incidents', icon: AlertTriangle },
+  { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/staff-members', label: 'Staff', icon: UserCog },
   { to: '/audit', label: 'Audit log', icon: ScrollText },
 ]

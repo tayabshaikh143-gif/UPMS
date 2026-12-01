@@ -55,6 +55,7 @@ Demo passenger: `student@upms.local` / `Student@123`.
 | `/bookings` | Bookings | Admin list of all reservations |
 | `/staff-members` | Staff | Admin staff directory: create accounts, edit details, activate/deactivate |
 | `/incidents` | Incidents | Admin queue: apply a delay, assign a replacement bus, cancel the trip or resolve |
+| `/reports` | Reports | Admin period report: totals, routes, vendor fares and per-trip detail with CSV export |
 | `/audit` | Audit log | Admin read-only activity list with search and row count |
 | `/notifications` | Notifications | In-app trip and booking updates, mark one or all as read |
 | `/book` | Book a trip | Passenger trip cards with search, stops, online/cash booking |
@@ -97,3 +98,6 @@ guarded in the router; the API still enforces authorization on every request.
   it. Passengers get a bell notification for every change.
 - `/incidents` shows open incidents by default; "Show resolved too" includes the
   history with resolution notes and the previous → replacement bus.
+- `/reports` defaults to the current month, uses the trip departure day for the
+  period, and shows totals, per-route, per-vendor and per-trip tables. "Export
+  CSV" downloads the per-trip table for the selected range.

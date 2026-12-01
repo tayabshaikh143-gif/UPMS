@@ -192,17 +192,58 @@ module was pushed.
   used for the delay and replacement tests, and `TRIP_B` was cancelled during the
   incident-cancel test. All remain as demo/QA rows.
 
+## Module 4 — Operational reports
+
+The final Slice 3 feature, started after incidents were pushed.
+
+### API (`/api/reports`, Admin only)
+
+- `GET /summary?from=&to=` — trips, cancelled/completed, capacity, seats sold,
+  occupancy, bookings, boarded, cancelled, no-shows, offline tickets, incidents,
+  gross fares, refunds, net fares, offline revenue.
+- `GET /routes?from=&to=` — trips, capacity, seats, occupancy, gross, refunds,
+  net per route.
+- `GET /vendors?from=&to=` — vendor-operated trips with fares, refunds, net,
+  monthly subscription and subscription status (fare attribution).
+- `GET /trips?from=&to=` — per-trip detail for the trip table and CSV.
+- Period is the trip departure day; defaults to the current month; capped at 366
+  days; reversed or oversized ranges return `400`.
+
+### Web
+
+- `/reports` (Admin): from/to date inputs, eight summary cards, by-route table,
+  vendor fare attribution table, per-trip table and **Export CSV** (client-side
+  download of the trip table).
+- Admin sidebar: **Reports** item.
+
+### Verification (live)
+
+- December: 10 trips, 4 cancelled, capacity 156, 3 seats sold, 1.9% occupancy,
+  Rs 960 gross, Rs 600 refunds, Rs 360 net, 8 incidents.
+- Vendor row: Indus Transport Services, 3 trips, Rs 360 gross, Rs 120 net,
+  subscription Rs 0.00 Pending.
+- 10 trip rows; empty range shows zeroed cards and empty tables; CSV export
+  clicks without an error; reversed range `400`; > 366-day range `400`; passenger
+  `403`; anonymous `401`.
+- `dotnet build` and `npm run build` pass.
+
+### Screenshot
+
+- `docs/screenshots/38-reports.png`
+
 ## State
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
 - Notifications + audit module: committed as `e85d1a6`, record `48b50f2`, pushed.
-- Incidents module: committed as `6ecb994` and pushed after owner approval.
+- Incidents module: committed as `6ecb994`, record `e8d3e68`, pushed.
+- Reports module: **not committed yet** — awaiting owner approval.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
 
 ## Next
 
-- Operational reports (the last Slice 3 feature).
-- Then the documents batch (Step 3 `.docx`, Step 4 schema, Step 6 wireframes,
-  Step 1 proposal, test plan).
+- Documents batch: Step 3 `.docx`, Step 4 relational schema, Step 6 architecture
+  and wireframes, Step 1 proposal, test plan.
+- Then SRS v1.1 gaps: trip/staff assignment UI, vendor bus maintenance, admin
+  settlement screen, payments/refunds list, audit coverage for catalog CRUD.

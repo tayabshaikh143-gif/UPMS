@@ -76,6 +76,10 @@ Change the seed values in `appsettings.json` before any real deployment.
 | POST | `/api/incidents/{id}/replacement` | Admin (assigns a replacement bus to the same trip) |
 | POST | `/api/incidents/{id}/cancel-trip` | Admin (cancels, refunds and notifies) |
 | POST | `/api/incidents/{id}/resolve` | Admin (close with a note) |
+| GET | `/api/reports/summary?from=&to=` | Admin (period totals) |
+| GET | `/api/reports/routes?from=&to=` | Admin (per-route totals) |
+| GET | `/api/reports/vendors?from=&to=` | Admin (vendor fare attribution + subscription) |
+| GET | `/api/reports/trips?from=&to=` | Admin (per-trip detail) |
 
 Catalog writes validate references and uniqueness: duplicate route codes or bus
 registrations return `409 Conflict` with a readable `message`, missing routes or
@@ -165,6 +169,18 @@ Booking rules in this slice:
   `ReplacementBusAssigned`, `IncidentTripCancelled`).
 - Still open: vendor-side incident reporting and route suitability checks for a
   replacement bus (buses are not linked to routes).
+- Reports cover a period by **trip departure day**; `from`/`to` default to the
+  current month and the range is capped at 366 days. Totals:
+  - seats sold = reserved, confirmed and boarded bookings plus issued/boarded
+    offline tickets (cancelled trips excluded from capacity and seats);
+  - gross fares = paid/approved/refunded booking fares plus paid/refunded offline
+    tickets;
+  - refunds = processed refunds plus refunded offline tickets;
+  - net fares = gross minus refunds;
+  - occupancy = seats sold / capacity of non-cancelled trips.
+- Vendor reports group trips by the bus owner, so vendor-operated fares and the
+  monthly subscription can be reconciled; university-owned trips appear only in
+  the summary and route reports.
 - Registration accepts an optional phone number for later offline-ticket use.
 
 ## Database
