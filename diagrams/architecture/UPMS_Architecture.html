@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>UPMS — System Architecture</title>
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --line: #d7dde6;
+    --zone: #eef2f7;
+    --white: #ffffff;
+    --soft: #e4ebf3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .board { width: 1560px; padding: 44px 48px 32px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 30px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 6px 0 4px; font-size: 34px; font-weight: 650; letter-spacing: -0.01em; }
+  .subtitle { margin: 0; font-size: 14px; color: var(--muted); }
+  .stamp { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .stamp strong { display: block; color: var(--ink); font-size: 12px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 84px 1.55fr 84px 1fr;
+    align-items: stretch;
+    gap: 0;
+  }
+  .zone {
+    background: var(--zone);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .zone-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 14px; }
+  .card p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .chip.accent { background: #f7e3da; color: #8f3518; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  .row-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+  .pill.strong { border-color: #b9c6d6; font-weight: 600; }
+  .pill.accent { border-color: #e3b4a3; background: #fdf1ec; color: #8f3518; }
+
+  .link { position: relative; display: flex; align-items: center; justify-content: center; }
+  .link::before {
+    content: "";
+    position: absolute;
+    left: 8px; right: 8px;
+    top: 50%;
+    border-top: 1.5px solid #9fb0c4;
+  }
+  .link span {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 9.5px;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--muted);
+    max-width: 78px;
+  }
+  .link::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 7px solid #9fb0c4;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+  .link span b { display: block; color: var(--ink); font-size: 10px; }
+
+  .external {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .external .card { border-style: dashed; }
+
+  footer {
+    margin-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .legend { display: flex; gap: 16px; align-items: center; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <header>
+    <div>
+      <div class="eyebrow">UPMS · Step 6</div>
+      <h1>System Architecture</h1>
+      <p class="subtitle">React 19 SPA · ASP.NET Core 8 Web API · EF Core 8 · SQL Server LocalDB</p>
+    </div>
+    <div class="stamp">
+      <strong>Single-university MVP</strong>
+      University of Sindh, Jamshoro<br />
+      JWT · 8-hour session · in-app notifications
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="zone">
+      <div class="zone-title">Client — browser</div>
+      <div class="card">
+        <h3>React 19 SPA</h3>
+        <p>Vite + TypeScript + Tailwind v4. React Query for server state, React Router for role-based routes.</p>
+        <div class="chips">
+          <span class="chip">Passenger</span>
+          <span class="chip">Admin</span>
+          <span class="chip">Staff</span>
+          <span class="chip">Vendor</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Session</h3>
+        <p>JWT in localStorage, user summary cached, restored on reload; unread notifications polled every 60 s.</p>
+      </div>
+      <div class="card">
+        <h3>Client-side output</h3>
+        <p>Printable ticket receipt, CSV export of the trip report. No business rules are enforced here — the API decides.</p>
+      </div>
+    </section>
+
+    <div class="link"><span><b>HTTPS</b>JSON<br />JWT bearer</span></div>
+
+    <section class="zone">
+      <div class="zone-title">Application — ASP.NET Core 8 Web API</div>
+
+      <div class="row-label">Controllers · role-guarded</div>
+      <div class="pills">
+        <span class="pill strong">Auth</span>
+        <span class="pill">Routes</span>
+        <span class="pill">Stops</span>
+        <span class="pill">Buses</span>
+        <span class="pill">Vendors</span>
+        <span class="pill">Trips</span>
+        <span class="pill">Bookings</span>
+        <span class="pill">Staff</span>
+        <span class="pill">Staff members</span>
+        <span class="pill">Incidents</span>
+        <span class="pill">Reports</span>
+        <span class="pill">Notifications</span>
+        <span class="pill">Audit</span>
+      </div>
+
+      <div class="row-label">Domain services</div>
+      <div class="stack">
+        <div class="card">
+          <h3>BookingService</h3>
+          <p>Capacity check and insert in one serializable transaction; cancellation, refunds, trip-cancel cascade and passenger notifications.</p>
+        </div>
+        <div class="card">
+          <h3>AuditService</h3>
+          <p>Writes an audit row for booking, payment, refund, boarding, offline sale, staff and incident actions.</p>
+        </div>
+        <div class="card">
+          <h3>BookingExpiryService <span class="chip accent">background</span></h3>
+          <p>Hosted sweep every minute: cash bookings not boarded 5 minutes before departure expire and release capacity.</p>
+        </div>
+      </div>
+
+      <div class="row-label">Security and access</div>
+      <div class="pills">
+        <span class="pill strong">Identity + JWT</span>
+        <span class="pill">Roles: Admin, Passenger, Staff, Vendor</span>
+        <span class="pill">ActiveStaffFilter</span>
+        <span class="pill">Lockout on deactivation</span>
+      </div>
+
+      <div class="row-label">Data access</div>
+      <div class="pills">
+        <span class="pill strong">EF Core 8</span>
+        <span class="pill">AppDbContext</span>
+        <span class="pill">Migrations</span>
+        <span class="pill">Seed</span>
+      </div>
+    </section>
+
+    <div class="link"><span><b>T-SQL</b>EF Core 8<br />LocalDB</span></div>
+
+    <section class="zone">
+      <div class="zone-title">Data — SQL Server LocalDB</div>
+      <div class="card">
+        <h3>Database UPMS</h3>
+        <p>One database, 16 application tables plus ASP.NET Identity tables.</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>People and access</h3>
+          <p>AspNetUsers, AspNetRoles, AspNetUserRoles, StaffProfiles, TripStaffAssignments.</p>
+        </div>
+        <div class="card">
+          <h3>Network and fleet</h3>
+          <p>Routes, Stops, RouteStops, Buses, Vendors, Trips.</p>
+        </div>
+        <div class="card">
+          <h3>Commercial</h3>
+          <p>Bookings, Payments, Refunds, OfflineTickets, VendorSettlements.</p>
+        </div>
+        <div class="card">
+          <h3>Operations</h3>
+          <p>Incidents, Notifications, AuditLogs.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="external">
+    <div class="card">
+      <h3>Demo payment gateway</h3>
+      <p>Called by the API during online booking. Authorises instantly and returns a DEMO transaction reference; the flow is labelled as a simulation in the UI.</p>
+    </div>
+    <div class="card">
+      <h3>Notifications</h3>
+      <p>In-app only for the MVP: trip cancelled, delayed, replacement bus assigned, incident reported to administrators.</p>
+    </div>
+    <div class="card">
+      <h3>Future integrations</h3>
+      <p>Real payment provider, email/SMS/push delivery, UTC storage. Not part of this build.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="legend">
+      <span><span class="dot" style="background:#ffffff;border:1px solid #b9c6d6"></span>Component</span>
+      <span><span class="dot" style="background:#f7e3da;border:1px solid #e3b4a3"></span>Background / simulation</span>
+      <span><span class="dot" style="background:#e4ebf3"></span>Zone</span>
+    </div>
+    <div>UPMS Step 6 · generated from the running implementation · 1 December 2026</div>
+  </footer>
+</div>
+</body>
+</html>

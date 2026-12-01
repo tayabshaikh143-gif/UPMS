@@ -231,19 +231,97 @@ The final Slice 3 feature, started after incidents were pushed.
 
 - `docs/screenshots/38-reports.png`
 
+## Module 5 — Documents batch (Step 3, Step 4, Step 6)
+
+The owner asked to continue with the documents batch.
+
+### Step 3 — use case descriptions
+
+- `docs/UPMS_Step_3_Use_Case_Descriptions_v1.0.docx` — 10 pages, generated with
+  python-docx 1.2.0 and checked by exporting to PDF with Word 16 and rendering the
+  pages.
+- Contents:
+  - cover + document control table;
+  - purpose and scope;
+  - actor table (Passenger, Driver/Boarding Staff, Vendor, Administrator);
+  - index of all 18 use cases from `diagrams/UPMS_UseCase_Diagram.json`, with the
+    «include» / «extend» relationships;
+  - one structured description per use case (actor, goal, trigger, preconditions,
+    numbered main flow, alternate/exception flows, postcondition, related
+    requirements);
+  - the 16 business rules applied;
+  - a traceability table (use case → FR IDs → BR IDs);
+  - implementation notes that record the deliberate gaps (vendor bus editing,
+    vendor-side incident reporting).
+- Verification: 18 use case tables, 24 tables total, headings for sections 1–7;
+  Word export 10 pages with working footer page numbers, rows that do not split
+  across pages and headings kept with their table.
+
+### Step 4 — relational schema
+
+- `docs/UPMS_Step_4_Relational_Schema_v1.0.docx` — 8 pages. The table definitions
+  are **parsed from `Migrations/AppDbContextModelSnapshot.cs`**, so columns,
+  types, nullability, keys, indexes and foreign keys match the running database.
+- Contents: conventions; overview of the 16 application tables; one section per
+  table with column/type/null/key/notes plus its indexes and foreign keys;
+  relationship list (child FK → parent, nullability, delete behaviour); enum
+  values; the seven Identity tables; migration history; ERD traceability; notes
+  and follow-ups.
+- Parser notes: EF writes relationship and navigation configuration in separate
+  `modelBuilder.Entity(...)` blocks, so blocks are grouped by entity before
+  parsing; `AspNetUsers` is excluded from the application tables and listed with
+  Identity.
+- Verification: 16 application tables and 7 Identity tables; foreign-key counts
+  match the model (Bookings 2, Incidents 3, Payments 1, Refunds 2, Trips 2,
+  RouteStops 2, VendorSettlements 1, …); Word export 8 pages.
+
+### Step 6 — architecture and UI/UX wireframes
+
+- `diagrams/architecture/UPMS_Architecture.html` + `.png` — architecture board
+  (client, API, data, external touchpoints) rendered at 2x with headless Chrome.
+- `diagrams/wireframes/UPMS_Wireframes.html` + `.png` — eight screens in the
+  shipped palette rendered at 1.5x: sign in, book a trip, my bookings + receipt,
+  admin dashboard, boarding console, incidents queue, reports, vendor portal.
+- `docs/UPMS_Step_6_Architecture_and_Wireframes_v1.0.docx` — 6 pages: purpose,
+  architecture figure, components, deployment view, security model, main flows,
+  UI/UX figure, design tokens, screen inventory, wireframe notes, SRS
+  traceability and known gaps. Both figures are embedded.
+- Verification: Word export 6 pages; figures render at readable resolution;
+  footer page numbers work.
+
+### Step 1 — project proposal
+
+- `docs/UPMS_Step_1_Project_Proposal_v1.0.docx` — 4 pages: introduction, problem
+  statement, aim and six objectives, in/out scope, proposed system by role,
+  technology stack, development approach, stakeholders, 16-week timeline,
+  deliverables, risks and mitigation, expected outcome.
+
+### Step 8 — test plan and results
+
+- `docs/UPMS_Step_8_Test_Plan_v1.0.docx` — 4 pages: approach and levels,
+  environment and data, 14 detailed test cases (registration, roles, last-seat
+  race, cash expiry, boarding window, offline ticket, cancellation/refund, trip
+  cancellation cascade, staff lifecycle, delay, breakdown/replacement, cancel
+  from incident, reports/CSV, audit), FR-01…FR-32 coverage with colour-coded
+  status, NFR-01…NFR-10 checks, known gaps, exit criteria and result.
+- Statuses are recorded honestly: 26 requirements passed, FR-18/21/27 partial
+  with the missing part named, NFR privacy/performance partial, availability not
+  tested, backup not implemented, payment safety simulated.
+
 ## State
 
 - Staff module: committed as `ff90a55`, record commit `711ee9e`, pushed.
 - Notifications + audit module: committed as `e85d1a6`, record `48b50f2`, pushed.
 - Incidents module: committed as `6ecb994`, record `e8d3e68`, pushed.
-- Reports module: committed as `cc120db` and pushed after owner approval.
+- Reports module: committed as `cc120db`, record `8304249`, pushed.
+- Documents batch (Step 3, 4, 6, 1, test plan): **not committed yet** — awaiting
+  owner approval.
 - Screenshots stay local (gitignored) as usual.
 - The 12 MB raw session export in `AI_docs/sessions/` is still untracked and
   still waiting for an owner decision.
 
 ## Next
 
-- Documents batch: Step 3 `.docx`, Step 4 relational schema, Step 6 architecture
-  and wireframes, Step 1 proposal, test plan.
+- Commit the documents batch after approval.
 - Then SRS v1.1 gaps: trip/staff assignment UI, vendor bus maintenance, admin
   settlement screen, payments/refunds list, audit coverage for catalog CRUD.

@@ -21,6 +21,18 @@ The remaining structural diagram changes (separate Payment/Refund/AuditLog,
 VendorSettlement, Vendor user link, staff assignment) are still pending and are
 tracked in `docs/UPMS_Requirements_Review_2026-11-15.md`.
 
+## Architecture — `diagrams/architecture/`
+
+| File | Contents |
+|---|---|
+| `UPMS_Architecture.{html,png}` | System architecture board: React SPA client, ASP.NET Core 8 API (controllers, BookingService, AuditService, BookingExpiryService, Identity/JWT, EF Core), SQL Server LocalDB table groups, demo payment gateway, in-app notifications, future integrations. HTML is the source, PNG is the 2x render. |
+
+## Wireframes — `diagrams/wireframes/`
+
+| File | Contents |
+|---|---|
+| `UPMS_Wireframes.{html,png}` | Eight low-fidelity screens in the shipped palette: sign in/register, book a trip, my bookings + receipt, admin dashboard, boarding console, incidents queue, operational reports, vendor portal. HTML is the source, PNG is the 1.5x render. |
+
 ## Use case — `diagrams/`
 
 | File | Contents |

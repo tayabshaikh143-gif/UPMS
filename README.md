@@ -10,24 +10,31 @@ Initial target deployment: **University of Sindh, Jamshoro** (single-university 
 
 | Step | Deliverable | Status |
 |---|---|---|
-| 1 | Project proposal | drafted (not in this repo yet) |
+| 1 | Project proposal | done — `docs/UPMS_Step_1_Project_Proposal_v1.0.docx` |
 | 2 | Software Requirements Specification (SRS v1.1) | done — `docs/UPMS_Step_2_SRS_v1.1.docx` (v1.0 kept as history) |
-| 3 | Use case diagram + use case descriptions | diagram done, descriptions pending |
-| 4 | ERD and relational database design | diagrams done, schema document pending |
+| 3 | Use case diagram + use case descriptions | done — diagrams + `docs/UPMS_Step_3_Use_Case_Descriptions_v1.0.docx` |
+| 4 | ERD and relational database design | done — 8 ER diagrams + `docs/UPMS_Step_4_Relational_Schema_v1.0.docx` |
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
-| 6 | Architecture and UI/UX wireframes | pending |
+| 6 | Architecture and UI/UX wireframes | done — `diagrams/architecture` + `diagrams/wireframes` + `docs/UPMS_Step_6_Architecture_and_Wireframes_v1.0.docx` |
 | 7 | Technology stack confirmation | confirmed — React + ASP.NET Core + EF Core + SQL Server |
-| 8 | Implementation and testing | in progress — Slice 1 catalog + Slice 2 booking/capacity |
+| 8 | Implementation and testing | done for Slices 1–3 — `docs/UPMS_Step_8_Test_Plan_v1.0.docx` (FR coverage + recorded results) |
 
 ## Repository layout
 
 ```
 docs/                       SRS documents
+  UPMS_Step_1_Project_Proposal_v1.0.docx        proposal, scope, timeline, risks
   UPMS_Step_2_SRS_v1.0.docx  original SRS draft (history)
   UPMS_Step_2_SRS_v1.1.docx  implementation baseline + decision log
+  UPMS_Step_3_Use_Case_Descriptions_v1.0.docx  18 use case descriptions + traceability
+  UPMS_Step_4_Relational_Schema_v1.0.docx      16 tables, columns, keys, indexes, FKs, enums
+  UPMS_Step_6_Architecture_and_Wireframes_v1.0.docx  architecture + 8 wireframes
+  UPMS_Step_8_Test_Plan_v1.0.docx               FR coverage, test cases, NFR checks, gaps
   UPMS_Requirements_Review_2026-11-15.md  requirements/design review
 UPMS_Chat_Context_Export.docx   planning/continuity brief (move into docs/ once closed in Word)
 diagrams/                   rendered project diagrams
+  architecture/             system architecture board (HTML + PNG)
+  wireframes/               eight-screen UI/UX wireframe board (HTML + PNG)
   activity/                 six activity diagrams (Booking, Cancellation, Boarding,
                             NoShow, Delay, Breakdown) as .html / .png / .svg
   sequence/                 six sequence diagrams (same scenarios) as .html / .png / .svg

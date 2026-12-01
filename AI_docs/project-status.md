@@ -13,14 +13,14 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 
 | Step | Deliverable | Status |
 |---|---|---|
-| 1 | Project proposal | drafted earlier; file not in this repo yet |
+| 1 | Project proposal | done — `docs/UPMS_Step_1_Project_Proposal_v1.0.docx` |
 | 2 | SRS v1.1 | done — `docs/UPMS_Step_2_SRS_v1.1.docx` (v1.0 retained as history) |
-| 3 | Use case diagram + detailed descriptions | diagrams done (simple + detailed); `.docx` of descriptions pending |
-| 4 | ERD and relational database design | in progress — 8 ER diagrams (6 subject + table-style complete + Chen complete), schema document pending |
+| 3 | Use case diagram + detailed descriptions | done — diagrams + `docs/UPMS_Step_3_Use_Case_Descriptions_v1.0.docx` |
+| 4 | ERD and relational database design | done — 8 ER diagrams + `docs/UPMS_Step_4_Relational_Schema_v1.0.docx` |
 | 5 | Activity and sequence diagrams | done — 6 activity + 6 sequence diagrams |
-| 6 | Architecture and UI/UX wireframes | pending |
+| 6 | Architecture and UI/UX wireframes | done — `diagrams/architecture` + `diagrams/wireframes` + `docs/UPMS_Step_6_Architecture_and_Wireframes_v1.0.docx` |
 | 7 | Technology stack confirmation | confirmed — React 19 + ASP.NET Core 8 + EF Core 8 + SQL Server LocalDB |
-| 8 | Implementation and testing | in progress - Slices 1-3 complete (catalog, bookings, vendor, staff, notifications, incidents, reports) |
+| 8 | Implementation and testing | done for Slices 1-3 — `docs/UPMS_Step_8_Test_Plan_v1.0.docx` |
 
 ## Repository
 
@@ -195,11 +195,7 @@ handling. Initial target: University of Sindh, Jamshoro (single-university MVP).
 
 ## Known follow-ups
 
-- Build the written relational schema for Step 4 (tables, types, keys, indexes).
-- Create the Step 3 `.docx` with detailed use case descriptions.
 - Move `UPMS_Chat_Context_Export.docx` into `docs/` once it is closed in Word.
-- Add the Step 1 proposal to the repo.
-- Architecture and UI/UX wireframes (Step 6).
 - Reconcile remaining code with SRS v1.1: staff/trip assignment admin UI,
   vendor bus maintenance and audit coverage for all admin actions.
 - Slice 3 is complete: staff boarding, offline ticket sales, incidents/replacement
